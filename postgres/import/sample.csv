@@ -1,0 +1,4 @@
+storage_name,relative_path,telescope_name,instrument_name,filter_name,target_name,observed_at,exposure_sec,width_px,height_px,file_size_bytes,sha256
+main,2026/12/01/img_0001.fits,TEL-A,CAM-1,V,M31,2026-12-01T12:34:56.789,30,2048,2048,8392320,
+main,2026/12/01/img_0002.fits,TEL-A,CAM-1,R,M31,2026-12-01T12:36:10.000,30,2048,2048,8392320,
+main,2026/12/01/img_0003.fits,TEL-B,CAM-1,Clear,,2026-12-01T13:00:00.000,5.5,1024,1024,2102400,
