@@ -301,8 +301,8 @@ SELECT usename, state, count(*) FROM pg_stat_activity
 WHERE usename IS NOT NULL GROUP BY 1, 2 ORDER BY 1, 2;
 SQL
 
-# 1秒を超えた処理
-docker compose logs --no-color db | grep 'duration:' || echo '1秒を超えた処理はない'
+# 1秒を超えた処理と、30秒の制限で打ち切られた検索
+docker compose logs --no-color db | grep -E 'duration:|statement timeout' || echo '1秒を超えた処理はない'
 
 # 最後のバックアップ
 ls -lt backup/ | head -3
@@ -316,7 +316,7 @@ ls -lt backup/ | head -3
 
 ```bash
 docker compose stop
-docker compose start --wait
+docker compose up -d --wait
 
 docker compose down
 docker compose up -d --wait
