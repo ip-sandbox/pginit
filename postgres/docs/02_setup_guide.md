@@ -9,7 +9,7 @@ FITS画像管理データベースを構築し、使い、保守する手順を�
 | 項目 | 内容 |
 |---|---|
 | 必要なもの | Docker Engine 24以降、またはDocker Desktop（どちらもDocker Compose v2を含む）。bash |
-| 確認した環境 | Linux、Docker Engine 29、Docker Compose v5 |
+| 確認した環境 | Linux、Docker Engine 29、Docker Compose v2.29.7、v2.40.3、v5.8.1 |
 | ディスクの空き | 5GB以上（画像10万件とバックアップ7日分の目安） |
 | ポート | PCの5432番。使われていたら2章で変える |
 
@@ -344,8 +344,7 @@ docker compose exec -T db sh -c 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -
 > **警告**: `docker compose down -v` は、登録済みのデータをすべて消す。元に戻せない。残したいデータがあれば、必ず先に `ops/backup.sh` を実行し、成功したことを確かめる。
 
 ```bash
-ops/backup.sh
-docker compose down -v
+ops/backup.sh && docker compose down -v    # バックアップに失敗したら消さない
 docker compose up -d --build --wait
 ```
 
