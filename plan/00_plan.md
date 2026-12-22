@@ -206,7 +206,8 @@ CREATE TABLE fits_images (
   target_id       integer          REFERENCES targets,
   relative_path   text NOT NULL,
   observed_at     timestamptz NOT NULL,
-  exposure_sec    double precision NOT NULL CHECK (exposure_sec >= 0),
+  exposure_sec    double precision NOT NULL
+                    CHECK (exposure_sec >= 0 AND exposure_sec < 'Infinity'),   -- NaN と無限大も拒否する
   width_px        integer NOT NULL CHECK (width_px  > 0),
   height_px       integer NOT NULL CHECK (height_px > 0),
   file_size_bytes bigint CHECK (file_size_bytes > 0),
@@ -364,7 +365,8 @@ CREATE TEMP TABLE stg (
 ) ON COMMIT DROP;
 
 -- \copy は変数を展開しないので、コマンド全体を変数に組み立てて実行する
-\set copy_cmd '\\copy stg FROM ' :'csv' ' WITH (FORMAT csv, HEADER match, ENCODING ''UTF8'')'
+-- FORCE_NULL * は、引用符付きの空欄（""）もNULLとして扱う指定
+\set copy_cmd '\\copy stg FROM ' :'csv' ' WITH (FORMAT csv, HEADER match, ENCODING ''UTF8'', FORCE_NULL *)'
 :copy_cmd
 
 -- 未登録のストレージは自動登録せず、エラーにして全体を取り消す
@@ -442,7 +444,7 @@ CREATE TEMP TABLE stg (
   UNIQUE (storage_name, relative_path, model_name)
 ) ON COMMIT DROP;
 
-\set copy_cmd '\\copy stg FROM ' :'csv' ' WITH (FORMAT csv, HEADER match, ENCODING ''UTF8'')'
+\set copy_cmd '\\copy stg FROM ' :'csv' ' WITH (FORMAT csv, HEADER match, ENCODING ''UTF8'', FORCE_NULL *)'
 :copy_cmd
 
 -- 未登録の画像があれば、エラーにして全体を取り消す
@@ -504,7 +506,7 @@ CREATE TEMP TABLE stg (
   label_name    text NOT NULL
 ) ON COMMIT DROP;
 
-\set copy_cmd '\\copy stg FROM ' :'csv' ' WITH (FORMAT csv, HEADER match, ENCODING ''UTF8'')'
+\set copy_cmd '\\copy stg FROM ' :'csv' ' WITH (FORMAT csv, HEADER match, ENCODING ''UTF8'', FORCE_NULL *)'
 :copy_cmd
 
 -- 未登録の画像があれば、エラーにして全体を取り消す
@@ -745,6 +747,11 @@ psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" <<'SQL'
 
 CREATE EXTENSION IF NOT EXISTS vector;
 
+-- compose.yaml の log_statement=ddl は初期化中にも効く。パスワードをログに残さないよう、この接続だけ止める
+SET log_statement = 'none';
+SET log_min_duration_statement = -1;
+SET log_min_error_statement = 'panic';
+
 CREATE ROLE fits_owner  NOLOGIN;                                -- テーブルの所有者
 CREATE ROLE fits_loader LOGIN PASSWORD :'loader_pw' CONNECTION LIMIT 5;
 CREATE ROLE fits_reader LOGIN PASSWORD :'reader_pw' CONNECTION LIMIT 20;
@@ -933,7 +940,7 @@ model: opus
 | T-09 | 天体名が空欄の行 | `target_id` がNULLで登録される |
 | T-10 | 時差表記のない日時 | UTCとして登録される |
 | T-11 | 未登録のストレージ名 | エラー。1件も登録されない |
-| T-12 | 露光時間が負の行を含む | エラー。新しいマスタも含めて1件も残らない |
+| T-12 | 露光時間が負、または `NaN` の行を含む | エラー。新しいマスタも含めて1件も残らない |
 | T-13 | 列名が違うCSV | エラー。1件も登録されない |
 | T-14 | `..` を含むパス | CHECK違反。1件も登録されない |
 | T-15 | 同じファイルが2行あるCSV | 1件登録、1件飛ばし |
@@ -954,11 +961,11 @@ model: opus
 | T-30 | 1つのCSVの中で、同じ新モデルの次元数が食い違う | CHECK違反。モデル名も含めて1件も残らない |
 | T-31 | 次元数が違う別のモデルの特徴量を追加する | 同じ画像に両方のモデルの特徴量が登録される |
 | T-32 | 512次元のベクトルを取り込む | 正常に登録される |
-| T-33 | `fits_loader` で、画像の更新と削除、テーブルの作成と削除、`storages` への登録を試す | すべて権限エラー |
+| T-33 | `fits_loader` で、画像の更新と削除、テーブルの作成と削除、`storages` への登録を試す。付けたラベルの取り外しも試す | ラベルの取り外しだけできる。ほかはすべて権限エラー |
 | T-34 | `fits_reader` で参照し、読み取り専用の設定を外してから登録と一時テーブルの作成を試す | 参照だけできる |
 | T-35 | コンテナの外から、誤ったパスワードと `fits_owner` で接続する | どちらも認証エラー |
 | T-36 | `fits_owner` で新しいテーブルを作り、`fits_reader` で参照する | 権限を付け直さずに参照できる |
-| T-37 | `backup.sh` を実行し、`restore.sh` で別のDBに復元する | 件数とベクトルが一致する。`fits_loader` で取り込みもできる |
+| T-37 | `backup.sh` を実行し、`restore.sh` で別のDBに復元する | 件数とベクトルが一致する。`fits_loader` で取り込みもできる。バックアップは所有者だけが読め、Gitの対象にならない |
 | T-38 | 接続できない状態で `backup.sh` を実行する | エラーで終わり、壊れたファイルも途中のファイルも残らない |
 | T-39 | 8日以上前のバックアップがある状態で `backup.sh` を実行する | 成功した後に、古いものだけが消える |
 | T-40 | 既にあるDB名を指定して `restore.sh` を実行する | エラー。既存のDBは変わらない |
