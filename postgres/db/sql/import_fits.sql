@@ -48,7 +48,9 @@ ON CONFLICT DO NOTHING RETURNING telescope_name;
 INSERT INTO instruments (telescope_id, instrument_name)
 SELECT DISTINCT t.telescope_id, s.instrument_name
 FROM stg s JOIN telescopes t USING (telescope_name)
-ON CONFLICT DO NOTHING RETURNING instrument_name;
+ON CONFLICT DO NOTHING
+RETURNING (SELECT telescope_name FROM telescopes t
+           WHERE t.telescope_id = instruments.telescope_id) AS telescope_name, instrument_name;
 
 INSERT INTO filters (filter_name)
 SELECT DISTINCT filter_name FROM stg
