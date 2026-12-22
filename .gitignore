@@ -1,0 +1,11 @@
+# 接続情報
+.env
+
+# バックアップの中身
+postgres/backup/*
+!postgres/backup/.gitkeep
+*.dump
+*.dump.part
+
+# SQLite模擬版のDBファイル
+*.db

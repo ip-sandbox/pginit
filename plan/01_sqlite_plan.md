@@ -226,7 +226,7 @@ PRAGMA foreign_keys = ON;
 BEGIN;
 
 INSERT OR IGNORE INTO feature_models (model_name, dimension)
-SELECT model_name, json_array_length(feature_vector) FROM stg;
+SELECT model_name, json_array_length(feature_vector) FROM stg WHERE model_name <> '';
 
 -- 未登録の画像は image_id が NULL になり、NOT NULL 違反で全体が取り消される
 INSERT INTO image_features (image_id, feature_model_id, dimension, feature_vector)
@@ -334,4 +334,4 @@ LIMIT 5;
 
 ## 8. この計画書のコードの確認状況
 
-SQLite 3.34.1と3.45.1で、S-01からS-13に当たる動作を確認した。Windowsでは未確認。Claude Code on the webに `sqlite3` コマンドがなければ、`apt-get install sqlite3` で入れる。
+段階7で、SQLite 3.45.1を使ってS-01からS-13を実施し、すべて合格した（`sqlite/tests/test_spec.md`）。計画書の作成時には3.34.1でも確認している。Windowsでは未確認。Claude Code on the webに `sqlite3` コマンドがなければ、`apt-get install sqlite3` で入れる。

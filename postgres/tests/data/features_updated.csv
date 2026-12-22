@@ -1,0 +1,4 @@
+storage_name,relative_path,model_name,feature_vector
+main,2026/12/01/img_0001.fits,demo_v1,"[0.5,0.5,0.5,0.5]"
+main,2026/12/01/img_0002.fits,demo_v1,"[0.6,0.6,0.6,0.6]"
+main,2026/12/01/img_0003.fits,demo_v1,"[0.7,0.7,0.7,0.7]"
