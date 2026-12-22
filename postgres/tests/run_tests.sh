@@ -337,14 +337,19 @@ succeeds "backup.sh" ops/backup.sh
 
 begin T-41 "DBのプロセスを強制終了する"
 before=$(digest)
-docker compose exec -T db bash -c 'for p in /proc/[0-9]*; do grep -qa "checkpointer" "$p/cmdline" && kill -9 "${p#/proc/}"; done' 2>/dev/null
-sleep 3
-eq "子プロセスのSIGKILL: 自動で回復し、データが残る" "$(digest)" "$before"
+CP="SELECT pid FROM pg_stat_activity WHERE backend_type = 'checkpointer'"
+pid=$(val "$CP")
+succeeds "子プロセス（checkpointer、PID $pid）にSIGKILLを送る" docker compose exec -T db kill -9 "$pid"
+new=""
+for _ in $(seq 30); do new=$(val "$CP" 2>/dev/null) && [[ -n $new && $new != "$pid" ]] && break; sleep 1; done
+[[ -n $new && $new != "$pid" ]] && ok "自動で回復し、新しいプロセス（PID $new）に替わった" || ng "プロセスが替わっていない（$pid → $new）"
+eq "SIGKILLによる停止がログにある" "$(docker compose logs --no-color db 2>&1 | grep -cE "\(PID $pid\) was terminated by signal 9")" 1
+eq "データが残る" "$(digest)" "$before"
 cid=$(docker compose ps -q db); n=$(docker inspect -f '{{.RestartCount}}' "$cid")
 docker compose exec -T db kill -QUIT 1     # 後始末なしで即座に止まる。PID 1 には、コンテナの中からSIGKILLが効かない
 sleep 2
 wait_healthy && ok "healthyに戻る" || ng "healthyに戻らない"
-eq "コンテナが自動で再起動した" "$(docker inspect -f '{{.RestartCount}}' "$cid")" "$((n+1))"
+eq "親プロセスの停止後、コンテナが自動で再起動した" "$(docker inspect -f '{{.RestartCount}}' "$cid")" "$((n+1))"
 eq "データが残る" "$(digest)" "$before"
 
 begin T-44 "ログの記録"
