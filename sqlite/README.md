@@ -21,7 +21,7 @@ sqlite3 fits.db "DROP TABLE IF EXISTS stg" ".import --csv import/sample_labels.c
 sqlite3 fits.db ".read queries.sql"
 ```
 
-- 取り込みのたびに、`inserted=3 csv_rows=3` のように、登録した数とCSVの行数を表示する。
+- 取り込みのたびに、`inserted=3 csv_rows=3` のように、登録した数とCSVの行数を表示する。特徴量では `saved=3 csv_rows=3` と表示し、上書きした数も含む。
 - 画像を最初に取り込む。特徴量とラベルの順番は問わない。CSVの形式は `import/` のサンプルを参照。
 - パスに空白があるときは、`".import --csv 'my data.csv' stg"` のように `'` で囲む。
 - 自分でつないで行を直したり消したりするときは、最初に `PRAGMA foreign_keys = ON;` を実行する。忘れると、存在しない相手への参照や、消した画像の特徴量が残る。
@@ -35,7 +35,7 @@ sqlite3 fits.db ".read queries.sql"
 | 特徴ベクトル | `vector` 型 | JSON配列の文字列 |
 | 類似検索 | コサイン距離 | ユークリッド距離の2乗をSQLで計算する。順位が本体と変わることがある |
 | 日時 | `timestamptz` 型 | UTCにそろえた文字列 |
-| 型の検査 | 型が合わない値は必ずエラー | 検査が緩いため、主な列だけCHECK制約で補う。たとえば `file_size_bytes` には、数字でない文字列も入る |
+| 型の検査 | 型が合わない値は必ずエラー | 検査が緩いため、主な列だけCHECK制約で補う。たとえば `file_size_bytes` には、数字でない文字列も入り、`sha256` は長さしか調べない |
 | 外部キー | 常に有効 | 接続のたびに `PRAGMA foreign_keys = ON;` が必要 |
 | 取り込み用の表 | 一時テーブル | 普通のテーブル `stg`。失敗すると残るが、次の取り込みで消える |
 | 新しいマスタの表示 | 追加した名前を表示する | 表示しない |

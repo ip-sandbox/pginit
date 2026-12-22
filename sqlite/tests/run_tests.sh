@@ -90,6 +90,8 @@ begin S-10 "未登録の画像を指す特徴量とラベル"
 rejects "特徴量" 'NOT NULL constraint failed: image_features.image_id' import features tests/data/features_unknown_image.csv
 rejects "ラベル" 'NOT NULL constraint failed: image_labels.image_id' import labels tests/data/labels_unknown_image.csv
 
+rejects "（追加）空欄のモデル名" 'NOT NULL constraint failed: image_features.feature_model_id' import features tests/data/features_blank_model.csv
+
 begin S-11 "queries.sql を実行する"
 out=$(sqlite3 "$DB" ".read queries.sql" 2>&1); eq "終了コード" $? 0
 eq "good の画像と、特徴が近い順の画像" "$(grep -oE '(/data/fits/)?2026/12/01/img_[0-9]+\.fits' <<<"$out")" "/data/fits/2026/12/01/img_0001.fits
