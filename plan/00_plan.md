@@ -1022,4 +1022,4 @@ plan/00_plan.md と plan/reviews/ を読み、合格していない最初の段�
 | Dockerイメージのビルド、PostgreSQL 18での動作 | 段階3から5で確認済み（PostgreSQL 18.7、`pgvector` 1.0.0） |
 | ロールと権限、`backup.sh`、`restore.sh` | コンテナでT-33からT-40、T-42、T-43を確認済み |
 | T-41、T-44 | 段階5で確認済み。T-44に当たる不具合を段階2で見つけて直した |
-| SQLite模擬版 | 3.34.1と3.45.1で実行済み。詳細は `01_sqlite_plan.md` |
+| SQLite模擬版 | 段階7で確認済み。詳細は `01_sqlite_plan.md` |

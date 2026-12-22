@@ -1,0 +1,3 @@
+storage_name,relative_path,telescope_name,instrument_name,filter_name,target_name,observed_at,exposure_sec,width_px,height_px,file_size_bytes,sha256
+main,s05/ok.fits,TEL-S05,CAM-S05,F-S05,TARGET-S05,2026-12-02T00:00:00,10,100,100,,
+nowhere,s05/ng.fits,TEL-S05,CAM-S05,F-S05,TARGET-S05,2026-12-02T00:00:00,10,100,100,,

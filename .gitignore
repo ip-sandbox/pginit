@@ -6,3 +6,6 @@ postgres/backup/*
 !postgres/backup/.gitkeep
 *.dump
 *.dump.part
+
+# SQLite模擬版のDBファイル
+*.db
