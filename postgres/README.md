@@ -46,6 +46,7 @@ SQL
 | [docs/01_database_design.md](docs/01_database_design.md) | データベース設計書 |
 | [docs/02_setup_guide.md](docs/02_setup_guide.md) | 構築手順書。取り込み、バックアップと復元、監視、困ったとき |
 | [docs/03_test_spec.md](docs/03_test_spec.md) | 試験仕様書と結果 |
+| [docs/guidebook/guidebook.pdf](docs/guidebook/guidebook.pdf) | 説明冊子「テーブルを作った、そのあとの話」。設計から運用までを絵で説明する。ブラウザー用は `docs/guidebook/index.html` |
 
 ## ファイル
 

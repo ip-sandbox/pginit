@@ -1,0 +1,625 @@
+<page class="cover">
+<svg viewBox="0 0 794 1123" role="img" aria-label="表紙。図書館の前に立つゾウ先輩とポスくん">
+<rect width="794" height="1123" fill="#bfe3f5"/><use href="#cloud" x="60" y="90" width="190" height="80"/><use href="#cloud" x="560" y="60" width="170" height="72"/><use href="#cloud" x="610" y="400" width="130" height="56"/>
+<circle cx="690" cy="190" r="46" fill="#ffca45"/>
+<text x="70" y="248" style="font-size:66px;font-weight:900">テーブルを作った、</text><text x="70" y="338" style="font-size:66px;font-weight:900">そのあとの話</text>
+<text x="74" y="392" style="font-size:24px">設計から運用まで、絵で読むデータベースの仕事</text>
+<path d="M0 930q200-50 400-20t394-10v223H0z" fill="#8ccf9b"/>
+<g stroke="#24344d" stroke-width="5" stroke-linejoin="round"><path d="M130 610L397 480l267 130z" fill="#e2533f"/><rect x="150" y="610" width="494" height="320" fill="#fffdf8"/><rect x="130" y="596" width="534" height="26" rx="6" fill="#ffca45"/>
+<circle cx="397" cy="553" r="26" fill="#fffdf8"/><path d="M397 538v16l11 7" fill="none"/>
+<rect x="345" y="760" width="104" height="170" rx="52" fill="#2f78c4"/><path d="M397 762v168"/><circle cx="385" cy="855" r="4" fill="#ffca45"/><circle cx="409" cy="855" r="4" fill="#ffca45"/>
+<rect x="186" y="660" width="120" height="80" fill="#dff0fa"/><rect x="488" y="660" width="120" height="80" fill="#dff0fa"/><rect x="186" y="780" width="120" height="80" fill="#dff0fa"/><rect x="488" y="780" width="120" height="80" fill="#dff0fa"/></g>
+<use href="#books" x="196" y="684" width="96" height="56"/><use href="#books" x="498" y="684" width="96" height="56"/><use href="#books" x="196" y="804" width="96" height="56"/><use href="#books" x="498" y="804" width="96" height="56"/>
+<rect x="312" y="652" width="170" height="52" rx="8" fill="#24344d"/><text x="397" y="686" text-anchor="middle" style="font-size:21px;fill:#fff">データ図書館</text>
+<g transform="translate(70 800)"><use href="#zou" width="220" height="231"/><svg width="220" height="231" viewBox="0 0 200 210"><use href="#zou-smile"/></svg></g>
+<g transform="translate(560 840)"><use href="#pos" width="150" height="197"/><svg width="150" height="197" viewBox="0 0 160 210"><use href="#pos-smile"/></svg></g>
+<use href="#db" x="330" y="945" width="90" height="108"/><use href="#db" x="420" y="970" width="70" height="84"/>
+<text x="397" y="1098" text-anchor="middle" style="font-size:17px">題材: FITS画像管理データベース（PostgreSQL 18）</text>
+</svg></page>
+
+<page class="p1" foot="もくじ">
+<h3 style="font-size:20pt">もくじ</h3>
+<div class="part">この冊子について</div><ul class="toc"><li><a href="#guide"><i></i><span>歩き方と登場人物</span><b>{{p:guide}}</b></a></li></ul>
+<div class="p1"><div class="part">入口</div><ul class="toc"><li><a href="#ch1"><i>1</i><span>データベースってなに？</span><b>{{p:ch1}}</b></a></li></ul></div>
+<div class="p2"><div class="part">設計する</div><ul class="toc">
+<li><a href="#ch2"><i>2</i><span>ことばから設計図へ<small>要件を4段階でかみくだく</small></span><b>{{p:ch2}}</b></a></li>
+<li><a href="#ch3"><i>3</i><span>表を分ける<small>正規化と10個のテーブル</small></span><b>{{p:ch3}}</b></a></li>
+<li><a href="#ch4"><i>4</i><span>まちがいを入れない<small>キー、型、制約</small></span><b>{{p:ch4}}</b></a></li>
+<li><a href="#ch5"><i>5</i><span>すばやく見つける<small>索引の設計</small></span><b>{{p:ch5}}</b></a></li>
+<li><a href="#ch6"><i>6</i><span>あとから増やせるように<small>拡張性の設計</small></span><b>{{p:ch6}}</b></a></li></ul></div>
+<div class="p3"><div class="part">動かしつづける</div><ul class="toc">
+<li><a href="#ch7"><i>7</i><span>作って終わり、じゃない！<small>運用の仕事の全体像</small></span><b>{{p:ch7}}</b></a></li>
+<li><a href="#ch8"><i>8</i><span>だれに何を許す？<small>ロールと権限</small></span><b>{{p:ch8}}</b></a></li>
+<li><a href="#ch9"><i>9</i><span>データを守ろう<small>セキュリティ</small></span><b>{{p:ch9}}</b></a></li>
+<li><a href="#ch10"><i>10</i><span>もしもに備えよう<small>バックアップと復元</small></span><b>{{p:ch10}}</b></a></li>
+<li><a href="#ch11"><i>11</i><span>止まらない、遅くない<small>可用性と性能</small></span><b>{{p:ch11}}</b></a></li>
+<li><a href="#ch12"><i>12</i><span>毎日の見守り<small>監視と保守</small></span><b>{{p:ch12}}</b></a></li>
+<li><a href="#ch13"><i>13</i><span>本当に大丈夫？<small>試験と手順書</small></span><b>{{p:ch13}}</b></a></li></ul></div>
+<div class="p4"><div class="part">やってみる</div><ul class="toc">
+<li><a href="#ch14"><i>14</i><span>さわってみよう<small>起動からバックアップまで</small></span><b>{{p:ch14}}</b></a></li>
+<li><a href="#check"><i></i><span>付録 運用チェックリスト、用語集、次に読むもの</span><b>{{p:check}}</b></a></li></ul></div>
+</page>
+
+<page class="p1" foot="歩き方と登場人物">
+<h3 id="guide" style="font-size:20pt">歩き方と登場人物</h3>
+<p>データベースの仕事と聞くと、「テーブルを作ること」を思いうかべるかもしれません。でもテーブルができた日は、ゴールではなく開館日です。<span class="hl">だれに使わせるか、どう守るか、こわれたらどう戻すか</span>。開館したあとの仕事も、作る前から考えておきます。</p>
+<p>この冊子では、実際に作った「FITS画像管理データベース」を題材に、設計から運用までをひとめぐりします。FITS（フィッツ）は、天文の分野で使われる画像ファイルの形式です。</p>
+<zou>この冊子では、データベースを「図書館」にたとえて話すよ。棚の作りから、戸締まり、避難訓練まで案内するね。</zou>
+<pos face="wow">避難訓練まで！ データベースの話ですよね？</pos>
+<div class="c2"><div class="box w"><h4>ゾウ先輩</h4>データ図書館の案内役。物覚えがよく、心配性。口ぐせは「それ、こわれたらどうする？」</div><div class="box w"><h4>ポスくん</h4>郵便ポスト。画像の情報が入ったCSVを届けるのが仕事。気になったことは、その場で聞く。</div></div>
+<h3>ページの見方</h3>
+<table><tr><th>しるし</th><th>書いてあること</th></tr>
+<tr><td><b>ふきだし</b></td><td>2人の会話。ここだけ拾い読みしても流れがわかります</td></tr>
+<tr><td><b>黄色い囲み</b></td><td>「ほんとうにあった話」。このデータベースを作る途中で起きたこと</td></tr>
+<tr><td><b>章の最後の囲み</b></td><td>その章のまとめ。3行です</td></tr></table>
+<h3>題材のデータベースでできること</h3>
+<div class="c3"><div class="box"><h4>ためる</h4>画像1枚ごとに、置き場所、撮った日時、装置などを登録する。画像ファイルそのものは入れない</div><div class="box"><h4>名札を付ける</h4><code>good</code>や<code>cloudy</code>などのラベルと、画像の特徴を表す数値の組（特徴量）を付ける</div><div class="box"><h4>さがす</h4>ラベルと期間でさがす。見た目の特徴が近い画像をさがす</div></div>
+<p>数字や実例は、断りがなければこのデータベースで実際に決めた値、測った値です。</p>
+</page>
+
+<page class="p1" foot="1章 データベースってなに？">
+<opener no="1" title="データベースってなに？" sub="たくさんの人が、同じデータを、安心して使うためのしくみ">
+<svg viewBox="0 0 680 215"><rect y="180" width="680" height="35" fill="#c9a27a"/>
+<g stroke="#24344d" stroke-width="4" fill="#e9d3b4"><rect x="24" y="20" width="180" height="162"/><path d="M24 100h180"/></g><use href="#books" x="34" y="32" width="112" height="66"/><use href="#books" x="60" y="114" width="112" height="66"/>
+<g stroke="#24344d" stroke-width="4" fill="#e9d3b4"><rect x="476" y="20" width="180" height="162"/><path d="M476 100h180"/></g><use href="#books" x="520" y="32" width="112" height="66"/><use href="#books" x="488" y="114" width="112" height="66"/>
+<svg x="235" y="28" width="140" height="147" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg><rect x="222" y="142" width="166" height="62" rx="6" fill="#2f78c4" stroke="#24344d" stroke-width="4"/><text x="305" y="180" text-anchor="middle" style="font-size:19px;fill:#fff">受付</text>
+<svg x="392" y="82" width="86" height="113" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-wow"/></svg></svg></opener>
+<pos>画像の情報なら、表計算ソフトの一覧表でも管理できませんか？</pos>
+<zou>ひとりで100行ならそれで十分。でも10人で10万行を使うと、困ることが出てくるんだ。</zou>
+<table><tr><th style="width:27%">困ること</th><th>一覧表のファイルだと</th><th>データベースだと</th></tr>
+<tr><td><b>同時に使う</b></td><td>開いている人がいると、ほかの人が書けない</td><td>大勢が同時に読み書きできる</td></tr>
+<tr><td><b>まちがった値</b></td><td>数字の欄に「あとで」と書けてしまう</td><td>決めたルールに合わない値を断る</td></tr>
+<tr><td><b>途中で止まる</b></td><td>半分だけ書かれたファイルが残ることがある</td><td>全部入るか、全部なかったことになる</td></tr>
+<tr><td><b>見せる範囲</b></td><td>ファイルを渡すと全部見える、直せる</td><td>人ごとに、できることを変えられる</td></tr></table>
+<p>なかでも大事なのが「途中で止まる」への備えです。「全部入るか、全部なかったことになる」ひとまとまりの処理を<b>トランザクション</b>と呼びます。CSVの1,000行目にまちがいがあったら、それまでの999行も取り消します。中途半端な状態を残さないためです。</p>
+</page>
+<page class="p1">
+<h3>PostgreSQLは「受付のいる図書館」</h3>
+<p>PostgreSQL（ポストグレスキューエル。短く「ポスグレ」とも）は、無料で使えるデータベースのソフトです。利用者は書庫に直接入らず、受付に<b>SQL</b>という言葉でお願いします。</p>
+<pre><i>-- 2026年12月1日より後に撮った画像を、新しい順に5件ください</i>
+SELECT relative_path, observed_at
+FROM fits_images
+WHERE observed_at &gt;= '2026-12-01T00:00:00Z'
+ORDER BY observed_at DESC
+LIMIT 5;</pre>
+<p>「どの棚の何段目を見るか」は書いていません。<span class="hl">ほしいものだけを伝え、さがし方は受付が考える</span>のがSQLの特徴です。受付が考えたさがし方の計画を「実行計画」といい、5章でのぞいてみます。</p>
+<h3>Dockerは「図書館の引っ越しセット」</h3>
+<p>PostgreSQLをパソコンに直接入れると、人によって版や設定がずれがちです。Dockerを使うと、ソフトと設定をひとまとめにした<b>コンテナ</b>として、どのパソコンでも同じ図書館を建てられます。</p>
+<div class="fig"><svg viewBox="0 0 680 210"><rect x="6" y="6" width="668" height="198" rx="12" fill="#fff" stroke="#d9dfe7" stroke-width="3"/><text x="28" y="36" style="font-size:16px">あなたのパソコン</text>
+<rect x="190" y="52" width="230" height="130" rx="10" fill="#e3eefa" stroke="#2f78c4" stroke-width="3"/><text x="305" y="76" text-anchor="middle" style="font-size:15px">コンテナ（建物）</text><use href="#db" x="275" y="86" width="60" height="72"/><text x="305" y="174" text-anchor="middle" style="font-size:13px">PostgreSQL</text>
+<rect x="490" y="72" width="156" height="90" rx="10" fill="#fff2cf" stroke="#a8690a" stroke-width="3"/><text x="568" y="98" text-anchor="middle" style="font-size:15px">ボリューム（書庫）</text><text x="568" y="126" text-anchor="middle" style="font-size:13px">データの本体。建物を</text><text x="568" y="146" text-anchor="middle" style="font-size:13px">建て直しても残る</text>
+<path d="M422 117h62" stroke="#24344d" stroke-width="4"/><path d="M476 108l12 9-12 9M430 108l-10 9 10 9" fill="none" stroke="#24344d" stroke-width="4"/>
+<svg x="34" y="66" width="78" height="102" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-smile"/></svg><path d="M118 117h62" stroke="#24344d" stroke-width="4"/><path d="M172 108l12 9-12 9" fill="none" stroke="#24344d" stroke-width="4"/><text x="150" y="102" text-anchor="middle" style="font-size:14px">SQL</text></svg></div>
+<zou face="look">建物（コンテナ）と書庫（ボリューム）が別、というのがポイント。建物は何度でも建て直せる。書庫を消すと、中身は戻らない。</zou>
+<matome><li>データベースは、大勢で使う、まちがいを断る、途中で終わらせない、のためにある</li><li>SQLでは「ほしいもの」を伝える。さがし方はPostgreSQLが決める</li><li>コンテナは建て直せる。データの本体はボリュームにある</li></matome>
+</page>
+
+<page class="p2" foot="2章 ことばから設計図へ">
+<opener no="2" title="ことばから設計図へ" sub="いきなりテーブルを作らず、4段階でかみくだく">
+<svg viewBox="0 0 680 215"><g stroke="#24344d" stroke-width="4"><path d="M130 200v-40h125v40z" fill="#fff"/><path d="M255 200v-75h125v75z" fill="#ffe7a3"/><path d="M380 200v-110h125v110z" fill="#f9c9b8"/><path d="M505 200V55h125v145z" fill="#9ed8d0"/></g><path d="M0 200h680" stroke="#24344d" stroke-width="4"/>
+<g text-anchor="middle" style="font-size:19px"><text x="192" y="187">要件</text><text x="317" y="170">概念設計</text><text x="442" y="152">論理設計</text><text x="567" y="136">物理設計</text></g>
+<svg x="20" y="82" width="90" height="118" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-wow"/></svg><svg x="272" y="24" width="96" height="101" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg>
+<path d="M608 55V12" stroke="#24344d" stroke-width="4"/><path d="M608 12l-44 13 44 13z" fill="#e2533f" stroke="#24344d" stroke-width="3"/><use href="#db" x="524" y="8" width="38" height="46"/></svg></opener>
+<pos>テーブルって、最初に何から考えるんですか？ 列の名前？</pos>
+<zou>列はずっと後。まず「仕事で何を扱うか」をことばで書き出すよ。階段を1段ずつ上がるイメージだね。</zou>
+<table><tr><th style="width:19%">段階</th><th style="width:37%">考えること</th><th>まだ考えないこと</th></tr>
+<tr><td><b>要件</b></td><td>何ができればうれしいか。件数や速さの目標</td><td>表の形</td></tr>
+<tr><td><b>概念設計</b></td><td>登場するものと、その関係</td><td>型、主キー、製品の都合</td></tr>
+<tr><td><b>論理設計</b></td><td>表、項目、主キーと外部キー</td><td>PostgreSQLの型や索引</td></tr>
+<tr><td><b>物理設計</b></td><td>型、連番のキー、制約、索引、容量</td><td>（ここで全部決める）</td></tr></table>
+<p>段階を分けるのは、<span class="hl">一度に全部考えると、仕事の話と製品の話が混ざる</span>からです。「1枚の画像にラベルはいくつ付く？」は仕事の話。「番号は何バイト？」は製品の話。前者をまちがえると表の作り直しになるので、先に固めます。</p>
+</page>
+<page class="p2">
+<h3>実例: 1つの文から、登場するものを見つける</h3>
+<p>今回は、画像の管理でやりたいことを、ふつうの文に書くところから始めました。まず名詞に印を付けます。</p>
+<div class="box w" style="font-size:11.5pt;line-height:2.1"><span class="hl">望遠鏡</span> TEL-A に付いた<span class="hl">カメラ</span> CAM-1 で、<span class="hl">フィルター</span> V を通して <span class="hl">天体</span> M31 を<span class="hl">30秒</span>撮った。<span class="hl">画像</span>は<span class="hl">ストレージ</span> main に置いた。あとで見返して <span class="hl">good というラベル</span>を付け、<span class="hl">モデル</span>で<span class="hl">特徴量</span>を計算した。</div>
+<p>次に、名詞を「独立したもの」と「だれかの項目」に仕分けます。使ったのは次の3つの質問です。</p>
+<div class="c3"><div class="box"><h4>質問1</h4>それ自身が、名前以外の情報を持つ？</div><div class="box"><h4>質問2</h4>ほかの画像でも、同じものが何度も出てくる？</div><div class="box"><h4>質問3</h4>画像が1枚もなくても、存在する？</div></div>
+<table><tr><th style="width:17%">名詞</th><th style="width:9%">1</th><th style="width:9%">2</th><th style="width:9%">3</th><th>仕分けの結果</th></tr>
+<tr><td><b>望遠鏡</b></td><td>○</td><td>○</td><td>○</td><td>独立したもの。緯度、経度、標高を持つ</td></tr>
+<tr><td><b>カメラ</b></td><td>△</td><td>○</td><td>○</td><td>独立したもの（「装置」と名付けた）。どの望遠鏡に付くかを持つ</td></tr>
+<tr><td><b>フィルター</b></td><td>×</td><td>○</td><td>○</td><td>独立したもの。今は名前だけだが、一覧があると表記ゆれに気付ける</td></tr>
+<tr><td><b>30秒</b></td><td>×</td><td>△</td><td>×</td><td>画像の項目（露光時間）</td></tr>
+<tr><td><b>特徴量</b></td><td>×</td><td>×</td><td>×</td><td>画像とモデルの「間」に生まれる値。関係として扱う</td></tr></table>
+<p>天体、ストレージ、ラベル、モデルも「独立したもの」になり、画像と合わせて<b>8つの登場人物</b>がそろいました。設計の言葉では、これを<b>エンティティ</b>と呼びます。</p>
+<zou face="look">迷ったのが望遠鏡。画像の項目にすると、同じ緯度と経度を画像の枚数だけ書くことになる。だから独立させたんだ。</zou>
+</page>
+<page class="p2">
+<h3>関係を、文で書いてみる</h3>
+<p>登場人物がそろったら、間の関係を1文ずつ書きます。コツは<span class="hl">両側から数を言う</span>ことです。</p>
+<table><tr><th>こちらから見ると</th><th>あちらから見ると</th><th style="width:17%">関係</th></tr>
+<tr><td>1枚の画像は、1台の装置で撮る</td><td>1台の装置は、多数の画像を撮る</td><td><b>1対多</b></td></tr>
+<tr><td>1台の装置は、1台の望遠鏡に付く</td><td>1台の望遠鏡には、複数の装置が付く</td><td><b>1対多</b></td></tr>
+<tr><td>1枚の画像は、最大1つの天体を写す（ないこともある）</td><td>1つの天体は、多数の画像に写る</td><td><b>0か1対多</b></td></tr>
+<tr><td>1枚の画像には、複数のラベルが付く</td><td>1つのラベルは、多数の画像に付く</td><td><b>多対多</b></td></tr></table>
+<div class="fig"><svg viewBox="0 0 680 262"><g stroke="#24344d" stroke-width="3" fill="none"><path d="M150 36h72M340 56v44M130 130h142M130 218q90 0 156-56M550 36q-60 0-146 66M408 124h136M408 146q70 60 136 68"/></g>
+<g stroke="#24344d" stroke-width="3"><rect x="272" y="100" width="136" height="60" rx="10" fill="#1f9488"/><g fill="#fff"><rect x="30" y="14" width="120" height="44" rx="10"/><rect x="222" y="12" width="120" height="44" rx="10" transform="translate(54)"/><rect x="10" y="108" width="120" height="44" rx="10"/><rect x="10" y="196" width="120" height="44" rx="10"/><rect x="550" y="14" width="120" height="44" rx="10"/></g><g fill="#ffe7a3"><rect x="544" y="102" width="126" height="44" rx="10"/><rect x="544" y="192" width="126" height="44" rx="10"/></g></g>
+<path d="M150 36h124" stroke="#24344d" stroke-width="3"/>
+<g text-anchor="middle" style="font-size:17px"><text x="340" y="137" style="fill:#fff;font-size:20px">画像</text><text x="90" y="42">望遠鏡</text><text x="336" y="40">装置</text><text x="70" y="136">フィルター</text><text x="70" y="224">ストレージ</text><text x="610" y="42">天体</text><text x="607" y="130">ラベル</text><text x="607" y="220">抽出モデル</text></g>
+<g style="font-size:14px" text-anchor="middle"><text x="164" y="28">1</text><text x="262" y="28">多</text><text x="352" y="74">1</text><text x="352" y="94">多</text><text x="142" y="124">1</text><text x="260" y="124">多</text><text x="146" y="211">1</text><text x="268" y="190">多</text><text x="530" y="58">0か1</text><text x="420" y="84">多</text><text x="422" y="117">多</text><text x="532" y="117">多</text><text x="428" y="178">多</text><text x="532" y="234">多</text></g></svg></div>
+<pos face="worry">同じ「CAM-1」という名前のカメラが、別の望遠鏡にもあったら？</pos>
+<zou>いい質問！ それも仕事のルールとして確かめて書いておく。今回は「あってもよい。望遠鏡と装置名の組で見分ける」と決めたよ。</zou>
+<matome><li>要件 → 概念 → 論理 → 物理の順に、少しずつ具体的にする</li><li>名詞を拾い、3つの質問で「独立したもの」と「項目」に仕分ける</li><li>関係は両側から数を言う。図にする前に、文で確かめる</li></matome>
+</page>
+
+<page class="p2" foot="3章 表を分ける">
+<opener no="3" title="表を分ける" sub="大きな1枚の台帳を、くり返しのない表に整える">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g transform="rotate(-4 130 110)"><rect x="40" y="26" width="190" height="160" fill="#fff" stroke="#24344d" stroke-width="4"/><rect x="40" y="26" width="190" height="24" fill="#e2533f" stroke="#24344d" stroke-width="4"/><g stroke="#b9c4d1" stroke-width="3"><path d="M40 76h190M40 102h190M40 128h190M40 154h190M78 50v136M116 50v136M154 50v136M192 50v136"/></g><g fill="#f9c9b8"><path d="M80 52h34v22H80zM80 78h34v22H80zM80 104h34v22H80zM80 130h34v22H80z"/></g></g>
+<svg x="262" y="78" width="112" height="118" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-look"/></svg><path d="M386 108h50" stroke="#24344d" stroke-width="5"/><path d="M426 96l14 12-14 12" fill="none" stroke="#24344d" stroke-width="5"/>
+<use href="#card" x="456" y="16" width="90" height="60"/><use href="#card" x="566" y="30" width="90" height="60"/><use href="#card" x="470" y="100" width="90" height="60"/><use href="#card" x="578" y="116" width="90" height="60"/><path d="M546 46l20 14M500 76l12 24M612 90l8 26M560 132l18 12" stroke="#1f9488" stroke-width="4"/></svg></opener>
+<p>画像1枚につき1行で、知りたいことを全部書いた「台帳」を考えてみます。</p>
+<table class="mini"><tr><th>ストレージ</th><th>基準パス</th><th>画像</th><th>望遠鏡</th><th>緯度</th><th>装置</th><th>ラベル</th><th>特徴量</th></tr>
+<tr><td>main</td><td>/data/fits</td><td>img_0001</td><td>TEL-A</td><td>35.0</td><td>CAM-1</td><td>good、has_star</td><td>demo_v1、[0.12, …]</td></tr>
+<tr><td>main</td><td>/data/fits</td><td>img_0002</td><td>TEL-A</td><td>35.0</td><td>CAM-1</td><td>cloudy</td><td>demo_v1、[0.10, …]</td></tr>
+<tr><td>main</td><td>/data/fits</td><td>img_0003</td><td>TEL-B</td><td>20.0</td><td>CAM-1</td><td>（なし）</td><td>demo_v1、[0.90, …]</td></tr></table>
+<pos>1枚で全部見えて、便利そうですけど……。</pos>
+<div class="c2"><div class="box"><h4>直すのが大変</h4>ファイル置き場を引っ越すと、<code>/data/fits</code>を全部の行で直す。1行でも直し忘れると、どちらが正しいかわからない</div><div class="box"><h4>登録できない</h4>まだ1枚も撮っていない望遠鏡は、書く行がない</div><div class="box"><h4>いっしょに消える</h4>img_0003の行を消すと、TEL-Bの緯度もどこにも残らない</div><div class="box"><h4>さがしにくい</h4>1つの欄にラベルが2つ。「goodの画像」を単純な条件でさがせない</div></div>
+<p>原因はどれも、<span class="hl">1つの事実が何か所にも書かれている</span>か、<span class="hl">1つの欄にいくつも入っている</span>ことです。これを順番にほどく作業を<b>正規化</b>といいます。</p>
+</page>
+<page class="p2">
+<h3>3回に分けて、ほどいていく</h3>
+<table><tr><th style="width:20%">ステップ</th><th style="width:36%">見つけるもの</th><th>今回やったこと</th></tr>
+<tr><td><b>第1正規形</b><br>1つの欄に1つの値</td><td>欄の中のくり返し。「good、has_star」</td><td>ラベルと特徴量を、別の表に分けた。画像1枚とラベル1つで1行</td></tr>
+<tr><td><b>第2正規形</b><br>キーの一部だけで決まるもの</td><td>ストレージ名がわかれば、基準パスは決まる</td><td>「ストレージ」の表へ。基準パスは1行だけになった。ラベルの説明、モデルの次元数も同じ</td></tr>
+<tr><td><b>第3正規形</b><br>キー以外の項目で決まるもの</td><td>画像 → 望遠鏡 → 緯度、と又聞きで決まる</td><td>「望遠鏡」の表へ。緯度と経度は望遠鏡ごとに1行</td></tr></table>
+<zou>合言葉は「この項目は、何がわかれば決まる？」。緯度は画像ではなく、望遠鏡がわかれば決まる。だから望遠鏡の表に置く。</zou>
+<div class="real"><h4>規則だけでは決まらないこともある</h4><p>フィルターと天体は名前しか持たないので、正規化の規則だけなら画像の表に名前を書いたままでもかまいません。それでも独立した表にしました。登録済みの名前の一覧ができ、「新しく増えた名前」を取り込みのたびに画面へ出せるからです。誤字に気付くための、運用のための判断です。</p></div>
+<h3>多対多は「間の表」で表す</h3>
+<div class="fig"><svg viewBox="0 0 680 158"><g stroke="#24344d" stroke-width="3"><rect x="20" y="14" width="160" height="128" rx="8" fill="#fff"/><rect x="250" y="14" width="180" height="128" rx="8" fill="#ffe7a3"/><rect x="500" y="14" width="160" height="128" rx="8" fill="#fff"/><path d="M20 44h160M250 44h180M500 44h160"/></g><g text-anchor="middle" style="font-size:16px"><text x="100" y="35">画像</text><text x="340" y="35">画像ラベル（間の表）</text><text x="580" y="35">ラベル</text><g style="font-size:15px"><text x="100" y="70">img_0001</text><text x="100" y="98">img_0002</text><text x="100" y="126">img_0003</text><text x="340" y="70">img_0001 と good</text><text x="340" y="98">img_0001 と has_star</text><text x="340" y="126">img_0002 と cloudy</text><text x="580" y="70">good</text><text x="580" y="98">has_star</text><text x="580" y="126">cloudy</text></g></g><g stroke="#1f9488" stroke-width="3"><path d="M145 65h110M145 68l110 25M145 93l110 28M428 65h114M428 93h112M428 121h114"/></g></svg></div>
+<p>間の表は「この画像に、このラベルが付いている」という事実を1行で表します。ラベルを増やすのも外すのも、行を足すか消すだけです。</p>
+</page>
+<page class="p2">
+<h3>できあがった10個のテーブル</h3>
+<div class="fig"><svg viewBox="0 0 680 400"><g stroke="#24344d" stroke-width="3" fill="none"><path d="M112 74v34M112 158q0 40 118 48M112 262q60-10 118-24M112 352q70 0 140-80M340 56v110M450 200q50-20 92-86M450 240q50 40 92 60M606 90v-20M606 324v18"/></g>
+<g stroke="#24344d" stroke-width="3"><rect x="230" y="166" width="220" height="106" rx="10" fill="#1f9488"/><g fill="#fff"><rect x="22" y="22" width="180" height="52" rx="8"/><rect x="22" y="108" width="180" height="52" rx="8"/><rect x="22" y="236" width="180" height="52" rx="8" transform="translate(0 -14)"/><rect x="22" y="324" width="180" height="52" rx="8"/><rect x="250" y="8" width="180" height="52" rx="8"/><rect x="516" y="18" width="150" height="52" rx="8"/><rect x="516" y="342" width="150" height="52" rx="8"/></g><g fill="#ffe7a3"><rect x="516" y="90" width="150" height="52" rx="8"/><rect x="516" y="272" width="150" height="52" rx="8"/></g></g>
+<g text-anchor="middle" style="font-size:15px"><g style="font-size:12.5px"><text x="112" y="64">telescopes</text><text x="112" y="150">instruments</text><text x="112" y="264">filters</text><text x="112" y="366">storages</text><text x="340" y="50">targets</text><text x="591" y="60">labels</text><text x="591" y="384">feature_models</text><text x="591" y="132">image_labels</text><text x="591" y="314">image_features</text></g><text x="112" y="44">望遠鏡</text><text x="112" y="130">装置</text><text x="112" y="244">フィルター</text><text x="112" y="346">ストレージ</text><text x="340" y="30">天体</text><text x="591" y="40">ラベル</text><text x="591" y="364">抽出モデル</text><text x="591" y="112">画像ラベル</text><text x="591" y="294">画像特徴量</text><g style="fill:#fff"><text x="340" y="194" style="fill:#fff;font-size:19px">画像</text><text x="340" y="214" style="fill:#fff;font-size:13px">fits_images</text><text x="340" y="238" style="fill:#fff;font-size:13px">パス、撮影日時、露光時間、</text><text x="340" y="257" style="fill:#fff;font-size:13px">幅、高さ、ファイルサイズなど</text></g></g></svg></div>
+<p>白は「名前の一覧」になる表（マスタ）、黄色は「間の表」、緑が中心の<code>fits_images</code>です。</p>
+<pos face="wow">あれ、画像と望遠鏡が直接つながっていません。</pos>
+<zou>わざとだよ。望遠鏡は装置がわかれば決まる。両方に持たせると「装置はTEL-Aのもの、でも望遠鏡の欄はTEL-B」という、つじつまの合わない行ができてしまうんだ。</zou>
+<h3>画像ファイルそのものは入れない</h3>
+<p>FITSファイルは大きいので、データベースには<span class="hl">置き場所のパスだけ</span>を入れました。パスは「基準パス」と「相対パス」に分けています。置き場所を引っ越しても、<code>storages</code>の1行を直せば終わりです。</p>
+<matome><li>正規化は「この項目は、何がわかれば決まる？」と問う作業</li><li>多対多は、間の表に分解する</li><li>規則だけでなく「使うときに何がうれしいか」でも表を分ける</li></matome>
+</page>
+
+<page class="p2" foot="4章 まちがいを入れない">
+<opener no="4" title="まちがいを入れない" sub="キー、型、制約は、入口に立つ係員さん">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g stroke="#24344d" stroke-width="4"><rect x="300" y="26" width="22" height="170" fill="#c9a27a"/><rect x="466" y="26" width="22" height="170" fill="#c9a27a"/><rect x="286" y="10" width="216" height="34" rx="6" fill="#1f9488"/></g><text x="394" y="34" text-anchor="middle" style="font-size:18px;fill:#fff">データの入口</text>
+<svg x="338" y="66" width="122" height="128" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-look"/></svg>
+<use href="#db" x="560" y="76" width="96" height="116"/><use href="#card" x="506" y="60" width="54" height="36"/><circle cx="556" cy="60" r="13" fill="#1f9488"/><path d="M550 60l5 5 8-9" fill="none" stroke="#fff" stroke-width="4"/>
+<svg x="24" y="80" width="88" height="116" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-worry"/></svg>
+<g stroke="#24344d" stroke-width="3" fill="#fff"><rect x="126" y="28" width="142" height="38" rx="6"/><rect x="126" y="82" width="142" height="38" rx="6"/><rect x="126" y="136" width="142" height="38" rx="6"/></g><g style="font-size:15px" text-anchor="middle"><text x="190" y="52">露光時間 -1秒</text><text x="190" y="106">装置 9999番</text><text x="190" y="160">撮影日時 空欄</text></g><g fill="#e2533f" stroke="#24344d" stroke-width="3"><circle cx="268" cy="28" r="12"/><circle cx="268" cy="82" r="12"/><circle cx="268" cy="136" r="12"/></g><g stroke="#fff" stroke-width="4"><path d="M263 23l10 10M273 23l-10 10M263 77l10 10M273 77l-10 10M263 131l10 10M273 131l-10 10"/></g></svg></opener>
+<h3>主キー: 1行を指さす番号</h3>
+<p>どの行のことかを言い当てる項目が<b>主キー</b>です。論理設計では「望遠鏡名」のような名前をキーにしましたが、物理設計では意味のない連番に置きかえました。</p>
+<div class="c2"><div class="box"><h4>連番にした理由</h4><ul><li>名前を直しても、ほかの表を直さなくてよい</li><li>長いパスより、番号のほうが小さくて速い</li></ul></div><div class="box"><h4>忘れてはいけないこと</h4><ul><li>連番だけだと、同じ画像を2回登録できてしまう</li><li>「名前は重複しない」を<code>UNIQUE</code>制約で残す</li></ul></div></div>
+<h3>外部キー: 存在しない相手を指させない</h3>
+<p><code>fits_images</code>の<code>instrument_id</code>には、<code>instruments</code>にある番号しか入りません。これが<b>外部キー</b>です。逆に、使われている装置は消せません。</p>
+<table><tr><th style="width:34%">消すもの</th><th style="width:26%">どうなる</th><th>そう決めた理由</th></tr>
+<tr><td>画像</td><td>特徴量とラベルもいっしょに消える</td><td>画像がなければ意味がない</td></tr>
+<tr><td>使われている望遠鏡やラベル</td><td>エラーで止まる</td><td>1行消しただけで、大量の画像を失わないように</td></tr></table>
+</page>
+<page class="p2">
+<h3>型: 入れ物の形をそろえる</h3>
+<table><tr><th style="width:22%">項目</th><th style="width:27%">選んだ型</th><th>選んだ理由</th></tr>
+<tr><td>画像の番号</td><td><code>bigint</code></td><td>増えつづける表。<code>integer</code>だと約21億で番号が尽きる</td></tr>
+<tr><td>撮影日時</td><td><code>timestamptz</code></td><td>「どの国の何時か」まで決まる。日本の21時と世界標準時の12時を同じ時刻として扱える</td></tr>
+<tr><td>露光時間</td><td><code>double precision</code></td><td>測定値なので小数で持つ。金額なら別の型を選ぶ</td></tr>
+<tr><td>名前、パス</td><td><code>text</code></td><td>長さの上限を仕事で決めていない</td></tr>
+<tr><td>特徴量</td><td><code>vector</code></td><td>数百個の数値を一組で持ち、近さを計算できる（拡張機能pgvector）</td></tr></table>
+<h3>制約: ルールを表そのものに書く</h3>
+<table><tr><th style="width:26%">制約</th><th>今回の例</th></tr>
+<tr><td><code>NOT NULL</code></td><td>撮影日時は空欄にできない。天体は、写っていないこともあるので空欄を許す</td></tr>
+<tr><td><code>UNIQUE</code></td><td>同じストレージの同じパスは、1回しか登録できない</td></tr>
+<tr><td><code>CHECK</code></td><td>露光時間は0以上。パスに<code>..</code>は使えない</td></tr></table>
+<pos>取り込むプログラムのほうで確かめるのでは、だめですか？</pos>
+<zou>入口が1つならね。でもデータを入れる道は、あとから増える。表に書いておけば、どの道から来ても同じルールで守れるよ。</zou>
+<div class="real"><h4>ほんとうにあった話: 「数ではない」が、0以上？</h4><p>露光時間のルールは、最初「0以上」だけでした。ところが<code>NaN</code>（数ではない、という特別な値）が通ってしまいました。PostgreSQLでは<code>NaN</code>をどの数よりも大きいとみなすので、「0以上」に合格するのです。実際に入れてみて気付き、「無限大より小さい」も加えて断るようにしました。<b>ルールは、破ってみて確かめます。</b></p></div>
+</page>
+<page class="p2">
+<h3>あえて、重複を残したところ</h3>
+<p>正規化した表に、1か所だけ、わざと重複を残しました。<code>image_features</code>の<code>dimension</code>（次元数。特徴量の数値がいくつあるか）です。次元数はモデルで決まるので、本来はモデルの表にだけあれば足ります。</p>
+<div class="fig"><svg viewBox="0 0 680 176"><g stroke="#24344d" stroke-width="3"><rect x="20" y="30" width="230" height="112" rx="8" fill="#fff"/><rect x="390" y="30" width="270" height="112" rx="8" fill="#ffe7a3"/><path d="M20 60h230M390 60h270"/></g><g style="font-size:15px"><text x="34" y="51">feature_models</text><text x="404" y="51">image_features</text><text x="34" y="88">モデル: demo_v1</text><text x="34" y="122">次元数: 4</text><text x="404" y="88">次元数: 4</text><text x="404" y="122">特徴量: [0.12, 0.80, 0.05, 0.31]</text></g><path d="M390 84Q320 84 252 116" stroke="#1f9488" stroke-width="4" fill="none"/><text x="322" y="78" text-anchor="middle" style="font-size:13px">外部キー</text><path d="M490 94v14" stroke="#e2533f" stroke-width="4"/><text x="504" y="105" style="font-size:12px;fill:#c23f2d">CHECK: 個数が一致</text></svg></div>
+<ol style="margin:0 0 3mm;padding-left:6mm"><li><code>CHECK</code>で「数値の個数」と「同じ行の次元数」が合うことを確かめる</li><li>外部キーで「その次元数」が「モデルの次元数」と合うことを確かめる</li></ol>
+<p><code>CHECK</code>は同じ行の中しか見られません。だから、次元数を同じ行に置いておく必要がありました。ふつう重複の弱点は食いちがいですが、ここでは外部キーが食いちがいを防ぎます。</p>
+<zou>正規化は目的ではなく道具。外すときは「なぜ外すか」「弱点をどう防ぐか」を設計書に残す。ここまでできれば立派な設計だよ。</zou>
+<h3>それでも防げないもの</h3>
+<div class="c2"><div class="box w"><h4>制約で防げない例</h4><ul><li>TEL-AをTEL-Oと書いた誤字</li><li>来年の日付など、形は正しいが変な値</li><li>パスの先に、本当にファイルがあるか</li></ul></div><div class="box w"><h4>代わりにやること</h4><ul><li>新しく増えた名前を、取り込みのたびに表示する</li><li>人が目で確かめる</li><li>「防げない」と設計書に書いておく</li></ul></div></div>
+<matome><li>主キーで行を指し、外部キーでつながりを守り、制約で値を守る</li><li>ルールは表に書く。どの道から来たデータにも同じように効く</li><li>あえて規則を外すときは、理由と守り方をセットで残す</li></matome>
+</page>
+
+<page class="p2" foot="5章 すばやく見つける">
+<opener no="5" title="すばやく見つける" sub="索引は、付けるほどよいわけではない">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g stroke="#24344d" stroke-width="4" stroke-linejoin="round"><path d="M340 176Q250 140 150 160V40q100-20 190 16z" fill="#fff"/><path d="M340 176q90-36 190-16V40q-100-20-190 16z" fill="#fff"/><path d="M530 52h26v26h-26z" fill="#e2533f"/><path d="M530 84h26v26h-26z" fill="#ffca45"/><path d="M530 116h26v26h-26z" fill="#2f78c4"/></g><g fill="none" stroke="#b9c4d1" stroke-width="4" stroke-linecap="round"><path d="M172 66q70-10 140 10M172 90q70-10 140 10M172 114q70-10 140 10M172 138q70-10 140 10M368 76q70-20 140-10M368 100q70-20 140-10M368 148q70-20 140-10"/></g><path d="M368 124q70-20 140-10" fill="none" stroke="#ffca45" stroke-width="13" stroke-linecap="round"/>
+<g fill="none" stroke="#24344d" stroke-width="7"><circle cx="438" cy="112" r="34" fill="#dff0fa" fill-opacity=".45"/><path d="M462 138l32 34" stroke-width="12" stroke-linecap="round"/></g>
+<svg x="570" y="84" width="86" height="112" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-wow"/></svg><svg x="22" y="82" width="110" height="115" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg></svg></opener>
+<p>500ページの本から「M31」という言葉をさがすとき、1ページ目からめくるより、巻末の索引を引くほうが早く見つかります。データベースの<b>索引</b>（インデックス）も同じで、値の順に並んだ「さがすための一覧」を別に持ちます。</p>
+<pos>じゃあ、全部の列に付ければ最強ですね！</pos>
+<zou face="look">ところが、索引にはお金がかかるんだ。本に1行足すたびに、索引も全部書き直すところを想像してみて。</zou>
+<div class="c2"><div class="box"><h4>索引のよいところ</h4><ul><li>少ない行をさがすのが速くなる</li><li>並べかえの手間が省けることがある</li><li>重複のチェックにも使われる</li></ul></div><div class="box"><h4>索引の代金</h4><ul><li>登録、更新のたびに索引も直すので遅くなる</li><li>ディスクを使う</li><li>数が多いと、面倒を見る対象が増える</li></ul></div></div>
+<p>そこで今回は、ルールを1つ決めました。<span class="hl">「どの検索のための索引か」を言えるものだけを作る。</span>言えない索引は作りません。</p>
+<div class="real"><h4>見落としやすいこと: 外部キーに、索引は自動で付かない</h4><p>主キーと<code>UNIQUE</code>には、PostgreSQLが自動で索引を作ります。でも外部キーの列には作りません。装置を消すとき、「使っている画像はないか？」と毎回全部の画像を調べることになるので、自分で付けます。</p></div>
+</page>
+<page class="p2">
+<h3>どうやって索引を決めたか</h3>
+<p>列をながめて考えるのではなく、<b>さがし方から逆にたどります</b>。</p>
+<div class="fig"><svg viewBox="0 0 680 74"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#24344d" stroke="none"/></marker></defs><g stroke="#24344d" stroke-width="3"><rect x="4" y="10" width="150" height="54" rx="10" fill="#fff"/><rect x="178" y="10" width="150" height="54" rx="10" fill="#fff"/><rect x="352" y="10" width="150" height="54" rx="10" fill="#fff"/><rect x="526" y="10" width="150" height="54" rx="10" fill="#1f9488"/><path marker-end="url(#a)" d="M156 37h18"/><path marker-end="url(#a)" d="M330 37h18"/><path marker-end="url(#a)" d="M504 37h18"/></g><g text-anchor="middle" style="font-size:14px"><text x="79" y="33">1 よく使う検索と</text><text x="79" y="52">操作を書き出す</text><text x="253" y="33">2 しぼりこむ列に</text><text x="253" y="52">印を付ける</text><text x="427" y="33">3 すでにある索引で</text><text x="427" y="52">まかなえるか見る</text><text x="601" y="33" style="fill:#fff">4 足りない分だけ</text><text x="601" y="52" style="fill:#fff">作り、測る</text></g></svg></div>
+<table><tr><th style="width:39%">さがし方、操作</th><th style="width:27%">列</th><th>索引の判断</th></tr>
+<tr><td>同じ画像が、もう登録されていないか</td><td><code>storage_id</code>、<code>relative_path</code></td><td>UNIQUEの索引が自動でできる。<b>追加しない</b></td></tr>
+<tr><td>ストレージごとにしぼる</td><td><code>storage_id</code></td><td>上の索引の先頭の列なので使える。<b>追加しない</b></td></tr>
+<tr><td>12月に撮った画像</td><td><code>observed_at</code></td><td><b>作る</b></td></tr>
+<tr><td>装置、フィルター、天体でしぼる。使用中か調べる</td><td>それぞれの番号</td><td><b>作る</b>（3つ）</td></tr>
+<tr><td>goodの付いた画像</td><td><code>label_id</code></td><td>間の表の主キーは「画像、ラベル」の順。ラベルからはさがしにくいので<b>作る</b></td></tr>
+<tr><td>同じモデルの特徴量</td><td><code>feature_model_id</code></td><td>上と同じ理由で<b>作る</b></td></tr></table>
+<h3>複数の列の索引は、順番が大事</h3>
+<p>「画像、ラベル」の順の索引は、名字、名前の順に並んだ電話帳と同じです。名字からは一瞬で引けますが、名前だけで引こうとすると、あちこちめくることになります。だから<span class="hl">先頭の列でしぼれるかどうか</span>を見ます。</p>
+<zou>自動でできる索引を先に数えるのがコツ。同じ働きの索引を二重に作ると、代金だけ2倍になるからね。</zou>
+</page>
+<page class="tight p2">
+<h3>答え合わせは、実行計画で</h3>
+<p>索引を作っても、使うかどうかを決めるのはPostgreSQLです。<code>EXPLAIN</code>を付けると、どうさがしたかを見せてくれます。画像10万件で「6月に撮った、あるラベルの画像」をさがしたときの例です。</p>
+<div class="fig"><svg viewBox="0 0 680 176"><g stroke="#24344d" stroke-width="3"><rect x="6" y="10" width="250" height="66" rx="10" fill="#fff"/><rect x="6" y="98" width="250" height="66" rx="10" fill="#fff"/><rect x="340" y="54" width="140" height="66" rx="10" fill="#ffe7a3"/><rect x="544" y="54" width="130" height="66" rx="10" fill="#1f9488"/><path d="M256 43q50 0 84 34M256 131q50 0 84-34M480 87h64" fill="none"/></g><g text-anchor="middle" style="font-size:14px"><text x="131" y="35">撮影日時の索引で、6月分だけ</text><text x="131" y="60" style="font-size:17px">10万件 → 8,640件</text><text x="131" y="123">ラベルの索引で、そのラベルだけ</text><text x="131" y="148" style="font-size:17px">15万件 → 5万件</text><text x="410" y="82">両方に当たる</text><text x="410" y="103">ものを選ぶ</text><text x="609" y="82" style="fill:#fff;font-size:17px">4,320件</text><text x="609" y="103" style="fill:#fff">0.03秒</text></g></svg></div>
+<pos>別の日に試したら、ラベルのほうは索引を使わずに全部読んでいました。故障ですか？</pos>
+<zou>故障じゃないよ。3分の1も読むなら、索引を引いて行ったり来たりするより、端から全部読むほうが早いこともある。受付さんがそのつど計算して選ぶんだ。</zou>
+<div class="box"><h4>索引が効きやすいとき、効きにくいとき</h4><p>全体の<b>ほんの一部</b>をさがすときによく効きます。半分も当てはまる条件や、もともと行が少ない表では、全部読むほうが早いので使われません。</p></div>
+<h3>作らなかった索引もある</h3>
+<p>特徴量が近い画像をさがす検索には、HNSWという専用の索引があります。今回は<b>作らない</b>と決めました。</p>
+<table><tr><th></th><th>索引なし（今回）</th><th>HNSWあり</th></tr>
+<tr><td><b>速さ</b></td><td>10万件で0.9秒から1.9秒。目標の2秒以内</td><td>速い</td></tr>
+<tr><td><b>正しさ</b></td><td>いつも正確な答え</td><td>近いものを取りこぼすことがある</td></tr>
+<tr><td><b>手間</b></td><td>なし</td><td>作るのに数分とメモリーが要る</td></tr></table>
+<p>目標に入っているうちは、正確で手間のないほうを選ぶ。件数が増えて2秒を超えたら考え直す。「作らない理由」と「考え直す目安」まで決めておくのが索引の設計です。</p>
+<matome><li>索引は速さを買う道具。登録の遅さと容量が代金になる</li><li>さがし方から逆にたどり、自動でできる索引を先に数える</li><li>作ったら実行計画で確かめる。作らない判断も、目安といっしょに残す</li></matome>
+</page>
+
+<page class="p2" foot="6章 あとから増やせるように">
+<opener no="6" title="あとから増やせるように" sub="全部に備えるのではなく、変わりそうなところに備える">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g stroke="#24344d" stroke-width="4" fill="#e9d3b4"><rect x="150" y="26" width="130" height="168"/><rect x="280" y="26" width="130" height="168"/><path d="M150 82h260M150 138h260"/></g><use href="#books" x="162" y="30" width="86" height="50"/><use href="#books" x="162" y="86" width="86" height="50"/><use href="#books" x="162" y="142" width="86" height="50"/><use href="#books" x="292" y="86" width="86" height="50"/><use href="#books" x="292" y="142" width="86" height="50"/>
+<g stroke="#1f9488" stroke-width="4" fill="#fff" stroke-dasharray="10 8"><rect x="416" y="26" width="130" height="168"/><path d="M416 82h130M416 138h130"/></g><circle cx="481" cy="110" r="26" fill="#1f9488"/><path d="M481 97v26M468 110h26" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<svg x="24" y="80" width="112" height="118" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg><svg x="566" y="82" width="86" height="113" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-smile"/></svg></svg></opener>
+<pos>将来どうなるかわからないなら、何でも入る表にしておけば安心では？</pos>
+<zou face="look">「何でも入る」は「何も断れない」と同じなんだ。だから、増え方を種類に分けて考えるよ。</zou>
+<table><tr><th style="width:25%">増えるもの</th><th style="width:34%">そのときの作業</th><th>それを支える設計</th></tr>
+<tr><td><b>画像の枚数</b></td><td>なし</td><td>番号は<code>bigint</code>。索引でしぼりこめる</td></tr>
+<tr><td><b>望遠鏡、ラベル</b></td><td>なし。CSVに書けば自動で追加</td><td>列ではなく、行で増える形</td></tr>
+<tr><td><b>抽出モデル</b></td><td>なし。次元数が違っても入る</td><td>画像とモデルの間の表。次元数はモデルごとに登録</td></tr>
+<tr><td><b>ファイル置き場</b></td><td><code>storages</code>に1行足す、または直す</td><td>パスを「基準」と「相対」に分けた</td></tr>
+<tr><td><b>望遠鏡の情報</b></td><td><code>telescopes</code>に列を足す</td><td>望遠鏡が独立した表。画像の表は変えない</td></tr>
+<tr><td><b>使う人、表</b></td><td>ほぼなし</td><td>新しい表も、検索係は自動で読める設定（8章）</td></tr></table>
+<h3>「列」で増やすか、「行」で増やすか</h3>
+<p>ラベルを<code>label1</code>、<code>label2</code>、<code>label3</code>という列で持つと、4つ目が必要になった日に表を作り直すことになります。間の表なら、行が増えるだけです。<span class="hl">「いくつ付くか決まっていないものは、行で増やす」</span>が基本です。</p>
+</page>
+<page class="tight p2">
+<h3>今は備えない、と決めたこと</h3>
+<p>拡張性の設計には「今はやらない」を決めることも含まれます。使わないしくみも、作れば面倒を見つづけることになるからです。</p>
+<table><tr><th style="width:24%">見送ったもの</th><th style="width:35%">見送った理由</th><th>考え直すきっかけ</th></tr>
+<tr><td><b>近似検索の索引</b><br>（HNSW）</td><td>なしでも目標の2秒に収まる</td><td>似た画像の検索が2秒を超えた</td></tr>
+<tr><td><b>表の分割</b><br>（パーティション）</td><td>10万件なら1つの表と索引で足りる</td><td>件数がけた違いに増えて、索引でも遅い</td></tr>
+<tr><td><b>複製サーバー</b><br>（レプリケーション）</td><td>1時間以内に戻せればよい、という目標</td><td>もっと短い時間で戻す必要が出た</td></tr></table>
+<zou>見送っても、あとから足せることは確かめてある。たとえばHNSWは、表を変えずに索引を1つ足せばいい。「今はなくてもよい」と「あとで足せる」がそろって、はじめて安心して見送れるんだ。</zou>
+<h3>どのくらい大きくなるかを見積もる</h3>
+<div class="fig"><svg viewBox="0 0 680 142"><g style="font-size:15px"><text x="6" y="30">画像 10万件</text><text x="6" y="72">特徴量 10万件</text><text x="6" y="114">ラベル 15万件</text></g><g stroke="#24344d" stroke-width="3"><rect x="140" y="12" width="37" height="26" fill="#2f78c4"/><rect x="140" y="54" width="442" height="26" fill="#1f9488"/><rect x="140" y="96" width="21" height="26" fill="#ffca45"/></g><g style="font-size:15px"><text x="186" y="31">23MB</text><text x="591" y="73">276MB</text><text x="170" y="115">13MB</text></g></svg></div>
+<p>索引を含めて測った値です。ほとんどを特徴量が占めるので、<b>モデルを1つ足すと、およそ276MB増える</b>と先に言えます。バックアップの容量も同じように増えます。</p>
+<h3>動きはじめた表を変えるとき</h3>
+<div class="c2"><div class="box w"><h4>手順</h4><ol><li>設計書を直す</li><li>新しく建てるとき用のSQLを直す</li><li>今ある表を変えるSQLを用意する</li><li>バックアップから戻した別の場所で試す</li><li>バックアップを取ってから本番に当てる</li></ol></div><div class="box w"><h4>なぜ手間をかける？</h4><p>利用者のいる図書館で、棚を動かすのと同じだからです。ぶつからないか別の部屋で試し、いつでも元に戻せるようにしてから動かします。</p></div></div>
+<matome><li>「何が、どう増えそうか」を種類に分けて考える</li><li>数の決まらないものは、列ではなく行で増やす</li><li>見送るものは、理由、きっかけ、足し方をセットで決める</li></matome>
+</page>
+
+<page class="p3" foot="7章 作って終わり、じゃない！">
+<opener no="7" title="作って終わり、じゃない！" sub="テーブル設計は、水面から見えている部分">
+<svg viewBox="0 0 680 330"><rect width="680" height="330" fill="#dff0fa"/><rect y="104" width="680" height="226" fill="#5aa9d6"/><path d="M0 104q28-12 56 0t56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0" fill="#5aa9d6" stroke="#24344d" stroke-width="3"/>
+<path d="M232 104l56-56 46-32 44 34 66 54z" fill="#fff" stroke="#24344d" stroke-width="4" stroke-linejoin="round"/><path d="M190 108h300l36 70-40 84-92 54-112-6-92-62-28-74z" fill="#c5e6f5" stroke="#24344d" stroke-width="4" stroke-linejoin="round"/>
+<g text-anchor="middle"><text x="338" y="86" style="font-size:17px">テーブル設計</text><g style="font-size:17px"><text x="262" y="150">権限</text><text x="412" y="150">セキュリティ</text><text x="262" y="196">バックアップ</text><text x="424" y="196">可用性と性能</text><text x="262" y="240">監視と保守</text><text x="406" y="240">試験</text><text x="336" y="284">手順書</text></g></g>
+<path d="M534 92h112l-18 28h-76z" fill="#ffca45" stroke="#24344d" stroke-width="4"/><svg x="552" y="6" width="68" height="89" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-wow"/></svg>
+<svg x="30" y="196" width="112" height="118" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg><g fill="none" stroke="#fff" stroke-width="3"><circle cx="150" cy="200" r="7"/><circle cx="162" cy="178" r="5"/><circle cx="154" cy="158" r="4"/></g></svg></opener>
+<pos face="wow">10個のテーブルができました！ これで完成ですね！</pos>
+<zou>おめでとう、開館準備が終わったね。ところで、書庫の鍵はだれが持つ？ 火事になったら？ 夜中に停電したら？</zou>
+<p>テーブルは、使われはじめてから何年も動きつづけます。その間には、人が増え、パスワードが変わり、ディスクがこわれ、だれかがうっかりデータを消します。<span class="hl">どれも「起きるかも」ではなく「いつか起きる」</span>と考えて、先に決めておくのが運用の設計です。</p>
+</page>
+<page class="p3">
+<h3>開館したあとの仕事を、6つの問いで見る</h3>
+<table><tr><th style="width:31%">問い</th><th style="width:36%">決めておくこと</th><th>図書館にたとえると</th><th style="width:8%">章</th></tr>
+<tr><td><b>だれが何をしてよい？</b></td><td>役割ごとのロールと権限</td><td>職員証と、開けられる扉</td><td>8</td></tr>
+<tr><td><b>悪いことや事故を防げる？</b></td><td>接続の制限、パスワード、記録</td><td>戸締まりと防犯カメラ</td><td>9</td></tr>
+<tr><td><b>なくなったら戻せる？</b></td><td>バックアップの方法と、戻す練習</td><td>本の写しと避難訓練</td><td>10</td></tr>
+<tr><td><b>止まったら？ 遅かったら？</b></td><td>自動の復帰、目標の時間</td><td>非常用の電源、待ち時間</td><td>11</td></tr>
+<tr><td><b>異変に気付ける？</b></td><td>毎日見る項目、更新のしかた</td><td>見回りと点検</td><td>12</td></tr>
+<tr><td><b>それ、本当に動く？</b></td><td>試験と、だれでもできる手順書</td><td>防災設備の点検</td><td>13</td></tr></table>
+<h3>まず「どこまで守るか」を数字で決める</h3>
+<p>「絶対に止まらない」「何も失わない」を目指すと、お金も手間もきりがありません。そこで先に目標を数字にします。1台のパソコンで動かす今回は、次のように決めました。</p>
+<div class="c3"><div class="box"><h4>速さ</h4>ラベルと期間でさがすのは<b>1秒以内</b>。似た画像をさがすのは<b>2秒以内</b></div><div class="box"><h4>失ってもよい量</h4>最悪でも<b>直近24時間分</b>まで。これをRPOという</div><div class="box"><h4>戻すまでの時間</h4><b>1時間以内</b>。これをRTOという</div></div>
+<pos>失ってもよい量なんて、ゼロに決まっているのでは？</pos>
+<zou>ゼロにするには、2台以上のサーバーに同時に書きつづけるしくみが要る。この図書館なら、CSVを取り込み直せば戻せる。だから24時間で十分、と判断したんだ。病院や銀行なら、答えは変わるよ。</zou>
+<h3>設計するときに、いっしょに考える</h3>
+<p>運用は「あとで考えること」ではありません。たとえば、検索係に登録の権限を渡さないなら、役割はテーブルと同時に決まります。1日1回のバックアップで足りるかは、データの量で変わります。題材の設計書でも、全13章のうち、テーブルの形を決めるのは3章だけです。</p>
+<matome><li>テーブルができた日は、ゴールではなく開館日</li><li>権限、守り、備え、復帰、見守り、試験の6つを先に決めておく</li><li>「どこまで守るか」を数字で決めると、やることとやらないことが決まる</li></matome>
+</page>
+
+<page class="p3" foot="8章 だれに何を許す？">
+<opener no="8" title="だれに何を許す？" sub="ロールと権限。職員証ごとに、開く扉を変える">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><path d="M40 22h470" stroke="#24344d" stroke-width="8" stroke-linecap="round"/>
+<g stroke="#24344d" stroke-width="3"><path d="M86 22v24M186 22v24M286 22v24M386 22v24M476 22v24" /><g fill="#fff"><rect x="44" y="46" width="84" height="116" rx="8"/><rect x="144" y="46" width="84" height="116" rx="8"/><rect x="244" y="46" width="84" height="116" rx="8"/><rect x="344" y="46" width="84" height="116" rx="8"/><rect x="438" y="46" width="84" height="116" rx="8"/></g></g>
+<g><use href="#key" x="56" y="58" width="60" height="28" color="#e2533f"/><use href="#key" x="156" y="58" width="60" height="28" color="#ffca45"/><use href="#key" x="256" y="58" width="60" height="28" color="#1f9488"/><use href="#key" x="356" y="58" width="60" height="28" color="#2f78c4"/><use href="#key" x="450" y="58" width="60" height="28" color="#a99bd1"/></g>
+<g text-anchor="middle" style="font-size:16px"><text x="86" y="116">館長</text><text x="186" y="116">棚の</text><text x="186" y="138">管理人</text><text x="286" y="116">登録係</text><text x="386" y="116">検索係</text><text x="480" y="116">写しを</text><text x="480" y="138">とる係</text></g>
+<svg x="548" y="82" width="110" height="116" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg></svg></opener>
+<pos>全部できる「館長の鍵」が1本あれば、楽じゃないですか？</pos>
+<zou face="wow">その鍵で検索していて、うっかり「全部消す」と打ったら？ 本当に全部消えるよ。</zou>
+<p>PostgreSQLでは、利用者や役割を<b>ロール</b>と呼びます。ロールごとに、どの表に何をしてよいか（<b>権限</b>）を決めます。考え方は1つだけ。<span class="hl">仕事に必要な分だけを渡す</span>（最小権限）です。</p>
+<table><tr><th style="width:29%">ロール</th><th style="width:20%">係</th><th>できること</th></tr>
+<tr><td><code>fits_admin</code></td><td>館長（管理者）</td><td>全部。建てるときと戻すときだけ使い、ふだんは使わない</td></tr>
+<tr><td><code>fits_owner</code></td><td>棚の管理人</td><td>表を作る、変える。名前の訂正。画像を消す</td></tr>
+<tr><td><code>fits_loader</code></td><td>登録係</td><td>CSVの取り込み。特徴量の上書き、ラベルの取り外し</td></tr>
+<tr><td><code>fits_reader</code></td><td>検索係</td><td>見るだけ。1回の検索は30秒まで</td></tr>
+<tr><td><code>fits_backup</code></td><td>写しをとる係</td><td>バックアップのために見るだけ</td></tr></table>
+</page>
+<page class="p3">
+<h3>権限は、仕事の一覧から決める</h3>
+<p>勘で配ると、足りないか、渡しすぎるかのどちらかになります。今回は「どの仕事が、どの表を、どうするか」の一覧を先に作りました。登録（Create）、参照（Read）、更新（Update）、削除（Delete）の頭文字から、CRUD（クラッド）図と呼びます。</p>
+<table><tr><th style="width:30%">仕事</th><th>画像</th><th>ストレージ</th><th>望遠鏡など</th><th>特徴量</th><th>画像ラベル</th></tr>
+<tr><td>画像の取り込み</td><td>C R</td><td>R</td><td>C R</td><td></td><td></td></tr>
+<tr><td>特徴量の取り込み</td><td>R</td><td>R</td><td></td><td>C R U</td><td></td></tr>
+<tr><td>ラベルの取り込み、取り外し</td><td>R</td><td>R</td><td></td><td></td><td>C R D</td></tr>
+<tr><td>検索</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td></tr></table>
+<p>上の3行が登録係の仕事です。たてに見ると、登録係は画像を<b>更新も削除もしない</b>とわかります。だから、その権限は渡しません。まちがったCSVを流しても、登録済みの画像は無事です。</p>
+<h3>題材で使った、4つの工夫</h3>
+<div class="c2"><div class="box"><h4>棚の管理人は、直接入れない</h4>表を消せる強い役割なので、ログイン自体をできなくした。必要なときだけ、館長が管理人に着替える（<code>SET ROLE</code>）</div>
+<div class="box"><h4>置き場の追加は、登録係に任せない</h4>ストレージは基準パスを決める管理の仕事。CSVに知らない置き場が出てきたら、追加せずエラーにする</div>
+<div class="box"><h4>検索係は、二重に守る</h4>権限が「見るだけ」なうえに、最初から読み取り専用モードで始まる。長すぎる検索は30秒で打ち切る</div>
+<div class="box"><h4>新しい表にも、自動で効く</h4>あとから作った表も、検索係と登録係が自動で読める。権限の付け忘れを防ぐ（<code>ALTER DEFAULT PRIVILEGES</code>）</div></div>
+<pre><i>-- 登録係に、必要な操作だけを渡す（実物から抜き出したもの）</i>
+GRANT UPDATE (feature_vector, updated_at) ON image_features TO fits_loader;
+GRANT DELETE ON image_labels TO fits_loader;</pre>
+<zou face="look">特徴量の表は、更新してよい列まで2つにしぼっているよ。権限は表だけでなく、列でも分けられるんだ。</zou>
+<matome><li>ロールは人の名前ではなく、仕事の役割で分ける</li><li>「仕事 × 表」の一覧から、必要な権限だけを拾う</li><li>いちばん強い鍵は、ふだん使わない</li></matome>
+</page>
+
+<page class="p3" foot="9章 データを守ろう">
+<opener no="9" title="データを守ろう" sub="セキュリティは、戸締まり、本人確認、記録の重ね着">
+<svg viewBox="0 0 680 215"><rect width="680" height="215" fill="#34486a"/><circle cx="610" cy="40" r="22" fill="#ffe7a3"/><g fill="#ffe7a3"><circle cx="60" cy="34" r="3"/><circle cx="130" cy="60" r="2"/><circle cx="520" cy="28" r="3"/><circle cx="450" cy="52" r="2"/><circle cx="230" cy="26" r="2"/></g><path d="M0 190h680v25H0z" fill="#4f7d5b"/>
+<g stroke="#24344d" stroke-width="4"><path d="M250 84l92-48 92 48z" fill="#e2533f"/><rect x="264" y="84" width="156" height="106" fill="#fffdf8"/></g><use href="#lock" x="316" y="104" width="54" height="68"/>
+<g stroke="#24344d" stroke-width="4"><path d="M420 92h22" stroke="#fff"/><rect x="438" y="80" width="42" height="22" rx="5" fill="#fff"/><circle cx="478" cy="91" r="8" fill="#2f78c4"/></g><path d="M488 92l118 40v56H540z" fill="#ffe7a3" opacity=".35"/>
+<g stroke="#e9d3b4" stroke-width="7"><path d="M160 132v60M190 132v60M220 132v60M150 150h84M150 174h84M454 132v60M484 132v60M514 132v60M444 150h84M444 174h84"/></g>
+<svg x="36" y="84" width="104" height="109" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-look"/></svg><svg x="566" y="92" width="76" height="100" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-worry"/></svg></svg></opener>
+<p>セキュリティは「何が起きたら困るか」を並べて、1つずつ手を打つ作業です。どれか1つの対策に頼らず、<span class="hl">1枚破られても次がある</span>ように重ねます。</p>
+<table><tr><th style="width:29%">困ること</th><th>今回の対策</th><th style="width:23%">たとえると</th></tr>
+<tr><td><b>知らない人が外から来る</b></td><td>同じパソコンの中からしか接続できないようにする（<code>127.0.0.1</code>だけに公開）</td><td>通りに面した門を作らない</td></tr>
+<tr><td><b>他人になりすます</b></td><td>ネットワーク経由の接続は、必ずパスワードで確かめる</td><td>受付で職員証を見る</td></tr>
+<tr><td><b>中の人がやりすぎる</b></td><td>ロールを分け、必要な分だけ許す（8章）</td><td>開く扉を分ける</td></tr>
+<tr><td><b>パスワードがもれる</b></td><td>設定ファイル<code>.env</code>に書き、Gitに入れない。持ち主だけが読めるようにする</td><td>鍵を玄関に置かない</td></tr>
+<tr><td><b>写しが持ち出される</b></td><td>バックアップも、持ち主だけが読めるようにする</td><td>写しも金庫に入れる</td></tr>
+<tr><td><b>あとから調べられない</b></td><td>接続、表の変更、1秒を超えた処理をログに残す</td><td>防犯カメラ</td></tr></table>
+<pos>バックアップまで守るんですか？</pos>
+<zou>中身は全部同じだからね。金庫が頑丈でも、写しを机に置きっぱなしなら意味がない。</zou>
+</page>
+<page class="tight p3">
+<div class="real"><h4>ほんとうにあった話: 防犯カメラに、鍵の番号が映っていた</h4>
+<p>「表の変更をログに残す」設定は、不正な操作に気付くためのものです。ところが、これが思わぬ落とし穴になりました。</p>
+<div class="fig"><svg viewBox="0 0 640 108"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#24344d" stroke="none"/></marker></defs><g stroke="#24344d" stroke-width="3"><rect x="4" y="16" width="178" height="74" rx="8" fill="#fff"/><rect x="232" y="16" width="178" height="74" rx="8" fill="#fff"/><rect x="460" y="16" width="176" height="74" rx="8" fill="#f9c9b8"/><path marker-end="url(#a)" d="M184 53h44"/><path marker-end="url(#a)" d="M412 53h44"/></g><g text-anchor="middle" style="font-size:14px"><text x="93" y="48">初めての起動で</text><text x="93" y="70">ロールを作る命令を実行</text><text x="321" y="48">ログの設定が、起動の</text><text x="321" y="70">途中から効いていた</text><text x="548" y="48">命令の全文を記録</text><text x="548" y="70">＝パスワードも丸見え</text></g></svg></div>
+<p>設定を1つずつ見れば、どれも正しいものでした。組み合わせて<b>実際に動かし、ログを読んだ</b>から見つかりました。今は、ロールを作るときだけ記録を止めています。さらに「ログにパスワードが出ていないこと」を、試験の項目に加えました。</p></div>
+<h3>パスワードを変えるときの作法</h3>
+<div class="c2"><div class="box w"><h4>避けたい方法</h4><p>SQLに新しいパスワードを直接書く。命令の全文がログに残り、だれでも読める</p></div><div class="box w"><h4>おすすめの方法</h4><p><code>psql</code>（PostgreSQLの操作用コマンド）の<code>\password</code>を使う。元に戻せない形（ハッシュ）に変えてから送るので、パスワードそのものは残らない</p></div></div>
+<h3>「守っていないところ」も書いておく</h3>
+<p>全部を守ることはできません。大事なのは、<span class="hl">守っていないと知っていること</span>です。題材の設計書には、残るリスクとして次のことも書いてあります。</p>
+<table><tr><th style="width:46%">残るリスク</th><th>どう考えたか</th></tr>
+<tr><td>コンテナの中からは、パスワードなしで入れる</td><td>Dockerを操作できる人は、館長と同じとみなす</td></tr>
+<tr><td>通信を暗号化していない</td><td>同じパソコンの中だけなので許す。外に公開するなら、先に暗号化する</td></tr>
+<tr><td>バックアップを暗号化していない</td><td>別の場所に送るなら、先に暗号化する</td></tr></table>
+<zou>「ここは守っていません。こうなったら対策が要ります」と書いておけば、状況が変わったときに、次の人が気付けるんだ。</zou>
+<matome><li>困ることを並べ、対策を重ねる</li><li>設定は組み合わせで思わぬ動きをする。動かして、ログを読む</li><li>守っていないところと、その条件を文書に残す</li></matome>
+</page>
+
+<page class="p3" foot="10章 もしもに備えよう">
+<opener no="10" title="もしもに備えよう" sub="バックアップは、戻せてはじめて役に立つ">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><use href="#db" x="150" y="64" width="110" height="132"/><path d="M276 124h74" stroke="#24344d" stroke-width="6"/><path d="M338 110l16 14-16 14" fill="none" stroke="#24344d" stroke-width="6"/><text x="314" y="100" text-anchor="middle" style="font-size:16px">毎日1回</text>
+<g stroke="#24344d" stroke-width="5"><rect x="370" y="34" width="176" height="162" rx="10" fill="#8fa3bd"/><rect x="386" y="50" width="144" height="130" rx="6" fill="#dfe6ef"/></g><g stroke="#24344d" stroke-width="3" fill="#ffca45"><rect x="393" y="62" width="28" height="46" rx="4"/><rect x="427" y="62" width="28" height="46" rx="4"/><rect x="461" y="62" width="28" height="46" rx="4"/><rect x="495" y="62" width="28" height="46" rx="4"/><rect x="410" y="120" width="28" height="46" rx="4"/><rect x="444" y="120" width="28" height="46" rx="4"/><rect x="478" y="120" width="28" height="46" rx="4"/></g><g text-anchor="middle" style="font-size:14px"><text x="407" y="91">月</text><text x="441" y="91">火</text><text x="475" y="91">水</text><text x="509" y="91">木</text><text x="424" y="149">金</text><text x="458" y="149">土</text><text x="492" y="149">日</text></g>
+<svg x="24" y="82" width="108" height="113" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg><svg x="566" y="84" width="84" height="110" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-smile"/></svg></svg></opener>
+<p>ディスクはいつかこわれます。人はいつかまちがえます。そのとき、昨日の状態に戻せる写しが<b>バックアップ</b>です。</p>
+<table><tr><th style="width:26%">決めること</th><th style="width:30%">今回の答え</th><th>理由</th></tr>
+<tr><td><b>どのくらいの頻度で？</b></td><td>1日1回</td><td>「失ってもよいのは24時間分」という目標から</td></tr>
+<tr><td><b>いつまで残す？</b></td><td>7日分</td><td>数日たってから気付くまちがいもある</td></tr>
+<tr><td><b>どうやって？</b></td><td><code>pg_dump</code></td><td>図書館を開けたまま、ある瞬間の写しをとれる</td></tr>
+<tr><td><b>どこに置く？</b></td><td><code>backup/</code>と、別の機器</td><td>同じディスクだけだと、こわれたとき写しも失う</td></tr>
+<tr><td><b>何が入らない？</b></td><td>画像ファイル、ロール、<code>.env</code></td><td>別の方法で守るものを、はっきりさせておく</td></tr></table>
+<pos>1日1回のバックアップが、勝手に動いてくれるんですね！</pos>
+<zou face="wow">そこが落とし穴。題材にはバックアップのスクリプトがあるけれど、毎日動かす設定は<b>自分で入れる</b>必要がある。入れるまでは、写しは1つも増えないよ。</zou>
+</page>
+<page class="tight p3">
+<h3>中途半端な写しを残さない工夫</h3>
+<p>バックアップの途中で電源が切れたら、半分だけのファイルが残ります。いざというとき、それを正しい写しだと思って使ったら大変です。そこで、次の順番にしました。</p>
+<div class="fig"><svg viewBox="0 0 680 82"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#24344d" stroke="none"/></marker></defs><g stroke="#24344d" stroke-width="3"><rect x="4" y="8" width="152" height="66" rx="10" fill="#fff"/><rect x="178" y="8" width="152" height="66" rx="10" fill="#fff"/><rect x="352" y="8" width="152" height="66" rx="10" fill="#fff"/><rect x="526" y="8" width="150" height="66" rx="10" fill="#e2533f"/><path marker-end="url(#a)" d="M157 41h20"/><path marker-end="url(#a)" d="M331 41h20"/><path marker-end="url(#a)" d="M505 41h20"/></g><g text-anchor="middle" style="font-size:14px"><text x="80" y="37">1 「作業中」の</text><text x="80" y="57">名前で書き出す</text><text x="254" y="37">2 読めるかどうか</text><text x="254" y="57">確かめる</text><text x="428" y="37">3 正式な名前に</text><text x="428" y="57">変える</text><text x="601" y="37" style="fill:#fff">4 成功したら、</text><text x="601" y="57" style="fill:#fff">古い写しを消す</text></g></svg></div>
+<p>4が最後なのも大事です。先に古い写しを消すと、新しいほうが失敗した日に、写しが1つもなくなるかもしれません。</p>
+<h3>戻すときは、別の部屋に</h3>
+<div class="c2"><div class="box w"><h4>やりがちな方法</h4><p>今あるデータベースに上書きして戻す。写しがこわれていたら、残っていたデータまで失う</p></div><div class="box w"><h4>今回の方法</h4><p><b>別の名前で新しく戻し</b>、件数を確かめてから、名前を入れかえる。失敗しても、今あるものは無傷</p></div></div>
+<p>画像10万件分のデータで測ると、バックアップは251MBで約43秒、戻すのは約10秒でした。目標の1時間には十分収まります。ただし本番では、<span class="hl">気付く、手順をさがす、確かめる</span>時間のほうが長くかかります。</p>
+<h3>避難訓練をしておく</h3>
+<zou>戻したことのないバックアップは、開けたことのない非常口と同じ。いざというとき、荷物でふさがっているかもしれない。</zou>
+<ul class="check"><li>3か月に1回、写しを別の名前で戻してみる</li><li>表の件数と、いちばん新しい日付を見る</li><li>検索を1つ実行してみる</li><li>かかった時間を書いておく</li><li>確かめ終わったら、練習用のデータベースを片付ける</li></ul>
+<div class="box"><h4>画像ファイルも守るときの順番</h4><p>「データベース、ファイル」の順に写しをとります。先にファイルを置いてから登録する決まりなら、この順番で「登録はあるのにファイルがない」状態を避けられます。</p></div>
+<matome><li>頻度は「どれだけ失ってもよいか」から決める</li><li>毎日動く設定と、別の機器への写しまでやって、はじめて備えになる</li><li>戻す練習をする。戻す先は、いつも別の名前で</li></matome>
+</page>
+
+<page class="p3" foot="11章 止まらない、遅くない">
+<opener no="11" title="止まらない、遅くない" sub="可用性と性能。転んでも起き上がり、待たせない">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g opacity=".35" transform="rotate(-42 330 180)"><use href="#db" x="275" y="54" width="110" height="132"/></g><g opacity=".6" transform="rotate(-20 345 180)"><use href="#db" x="290" y="56" width="110" height="132"/></g><g><use href="#db" x="318" y="60" width="110" height="132"/><g fill="#24344d"><circle cx="355" cy="126" r="5"/><circle cx="391" cy="126" r="5"/></g><path d="M364 138q9 9 18 0" fill="none" stroke="#24344d" stroke-width="4" stroke-linecap="round"/><path d="M306 192q67 22 134 0" fill="#ffca45" stroke="#24344d" stroke-width="4"/></g><path d="M212 66q36-46 86-38" fill="none" stroke="#e2533f" stroke-width="6" stroke-linecap="round"/><path d="M288 14l14 15-18 10" fill="none" stroke="#e2533f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg x="40" y="80" width="112" height="118" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg><g stroke="#24344d" stroke-width="5"><circle cx="510" cy="96" r="42" fill="#fff"/><path d="M510 54V42M498 40h24M510 96V68M510 96l18 12" fill="none" stroke-linecap="round"/></g><svg x="572" y="82" width="86" height="113" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-wow"/></svg></svg></opener>
+<h3>止まり方を、並べて考える</h3>
+<p>必要なときに使える度合いを<b>可用性</b>といいます。「止まったらどうする？」とひとまとめにせず、止まり方ごとに考えると、やることが見えてきます。</p>
+<table><tr><th style="width:30%">起きること</th><th style="width:41%">どう戻る？</th><th>失うもの</th></tr>
+<tr><td><b>データベースが急に落ちた</b></td><td>自動で起動し直す（<code>restart: unless-stopped</code>）</td><td>書き終わっていない処理だけ</td></tr>
+<tr><td><b>コンテナを消した</b></td><td>建て直す。書庫（ボリューム）は残っている</td><td>なし</td></tr>
+<tr><td><b>だれかがデータを消した</b></td><td>別の名前で戻して、必要な分を取り出す</td><td>最後のバックアップより後</td></tr>
+<tr><td><b>ディスクがこわれた</b></td><td>新しく建てて、別の機器の写しから戻す</td><td>最後のバックアップより後</td></tr></table>
+<pos>急に落ちても、データはこわれないんですか？</pos>
+<zou>PostgreSQLは、本体に書く前に「これからこう書きます」と日誌に書くんだ。日誌はWAL（ワル）と呼ばれている。落ちたあとは日誌を読み返して、続きから元どおりにするよ。</zou>
+</page>
+<page class="tight p3">
+<h3>「2台目を置けば安心」とは限らない</h3>
+<p>同じデータを持つ2台目を用意する方法を<b>レプリケーション</b>といいます。1台目がこわれても、すぐ切りかえられます。でも、バックアップの代わりにはなりません。</p>
+<div class="c2"><div class="box"><h4>2台目が得意なこと</h4>機械の故障。数分で切りかえて、仕事を続けられる</div><div class="box"><h4>2台目が苦手なこと</h4>うっかり消したとき。「消す」という操作も、すぐ2台目に写されてしまう</div></div>
+<p>今回は「1時間以内に戻せればよい」目標なので、2台目は見送りました。何を防ぐためのしくみかを知っておくと、必要か不要かを落ち着いて選べます。</p>
+<h3>速さは、目標と実測をくらべる</h3>
+<p>「なんとなく遅い」では、直すべきかどうかがわかりません。先に目標の時間を決め、本番と同じくらいの量のデータで測ります。</p>
+<div class="fig"><svg viewBox="0 0 680 236"><g style="font-size:14px"><text x="4" y="32">ラベルと期間でさがす</text><text x="4" y="92">似た画像をさがす</text><text x="4" y="152">画像 1万件の取り込み</text><text x="4" y="212">特徴量 1万件の取り込み</text></g><g fill="#edf0f4"><rect x="200" y="14" width="400" height="28" rx="4"/><rect x="200" y="74" width="400" height="28" rx="4"/><rect x="200" y="134" width="400" height="28" rx="4"/><rect x="200" y="194" width="400" height="28" rx="4"/></g><g fill="#1f9488"><rect x="200" y="14" width="84" height="28" rx="4"/><rect x="200" y="134" width="19" height="28" rx="4"/><rect x="200" y="194" width="47" height="28" rx="4"/></g><rect x="200" y="74" width="380" height="28" rx="4" fill="#e2533f"/><path d="M600 6v224" stroke="#24344d" stroke-width="3" stroke-dasharray="6 5"/><g style="font-size:14px"><text x="292" y="33">0.21秒</text><text x="390" y="93" text-anchor="middle" style="fill:#fff">0.9秒から1.9秒</text><text x="227" y="153">0.48秒</text><text x="255" y="213">1.17秒</text><text x="608" y="33">目標 1秒</text><text x="608" y="93">目標 2秒</text><text x="608" y="153">目標10秒</text><text x="608" y="213">目標10秒</text></g></svg></div>
+<p style="font-size:9pt;color:var(--sub)">画像10万件、512次元の特徴量10万件、4コアの環境で測った値。棒は、それぞれの目標を右端とした長さ。</p>
+<zou face="look">似た画像の検索は、目標ぎりぎりのときがある。合格したから終わりではなく、「余裕が少ない」と書いておくのも仕事のうちだよ。</zou>
+<h3>遅くなったときの考え方</h3>
+<ol style="margin:0;padding-left:6mm"><li><b>測る</b>: どの検索が、何秒かかっているか。ログに1秒を超えた処理が残っている</li><li><b>のぞく</b>: 実行計画で、どこに時間を使っているかを見る（5章）</li><li><b>1つだけ変える</b>: 索引、メモリーの設定、検索の書き方のどれか</li><li><b>もう一度測る</b>: 速くなった証拠を残す。変わらなければ元に戻す</li></ol>
+<matome><li>止まり方ごとに、戻し方と失うものを書き出しておく</li><li>2台目は故障に強いが、うっかりには効かない。写しの代わりにはならない</li><li>速さは、目標、実測、余裕の3つで語る</li></matome>
+</page>
+
+<page class="p3" foot="12章 毎日の見守り">
+<opener no="12" title="毎日の見守り" sub="監視と保守は、データベースの健康診断">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g stroke="#24344d" stroke-width="4"><path d="M268 176v20M432 176v20" stroke-width="7"/><rect x="246" y="154" width="208" height="24" rx="8" fill="#fff"/></g><use href="#db" x="300" y="32" width="102" height="122"/><g fill="#24344d"><circle cx="334" cy="92" r="4.5"/><circle cx="368" cy="92" r="4.5"/></g><path d="M343 103q8 8 16 0" fill="none" stroke="#24344d" stroke-width="4" stroke-linecap="round"/>
+<g stroke="#24344d" stroke-width="4"><rect x="478" y="30" width="172" height="92" rx="8" fill="#24344d"/><path d="M564 122v72" stroke-width="7"/></g><path d="M490 78h34l10-26 16 52 14-40 8 14h64" fill="none" stroke="#7fe0a8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<svg x="92" y="60" width="130" height="137" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-look"/></svg><path d="M198 140q40 40 80 0t42-24" fill="none" stroke="#e2533f" stroke-width="6" stroke-linecap="round"/><circle cx="322" cy="116" r="11" fill="#fff" stroke="#24344d" stroke-width="4"/><svg x="14" y="104" width="70" height="92" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-smile"/></svg></svg></opener>
+<p>「利用者から電話がきて、はじめて気付いた」を減らすのが監視です。全部を見る必要はありません。<span class="hl">「見て、どうするか」が決まっているもの</span>だけを選びます。</p>
+<table><tr><th style="width:27%">見るもの</th><th style="width:31%">気にする目安</th><th>そのときすること</th></tr>
+<tr><td><b>元気に動いているか</b></td><td><code>healthy</code>と出ない</td><td>ログを読んで、原因をさがす</td></tr>
+<tr><td><b>ディスクの空き</b></td><td>5GBより少ない</td><td>いらないものを片付ける、または増やす</td></tr>
+<tr><td><b>データの大きさ</b></td><td>見積もりと大きく違う</td><td>何が増えたのかを調べる</td></tr>
+<tr><td><b>接続の数</b></td><td>上限に近い</td><td>使い終わった接続が残っていないか見る</td></tr>
+<tr><td><b>遅い検索</b></td><td>1秒を超えた記録がある</td><td>実行計画を見る</td></tr>
+<tr><td><b>最後のバックアップ</b></td><td>24時間より前</td><td>すぐにとる。止まった原因を調べる</td></tr></table>
+<pos>見落としそうなのは……最後のバックアップ？</pos>
+<zou>そのとおり。検索が遅ければ、だれかが教えてくれる。でもバックアップが止まっていても、だれも困らない。困るのは、必要になったその日なんだ。</zou>
+</page>
+<page class="p3">
+<h3>ときどき必要な、お手入れ</h3>
+<table><tr><th style="width:27%">お手入れ</th><th style="width:27%">いつ</th><th>なぜ</th></tr>
+<tr><td><b>統計情報の更新</b><br><code>ANALYZE</code></td><td>大量に取り込んだあと</td><td>受付さんの「どこに何冊あるか」の感覚を新しくする。古いままだと、遠回りのさがし方を選びやすい</td></tr>
+<tr><td><b>不要な場所の回収</b><br><code>VACUUM</code></td><td>ふだんは自動</td><td>消したり直したりした行の跡地を、また使えるようにする</td></tr>
+<tr><td><b>小さな更新</b><br>18.x → 18.y</td><td>新しい版が出たら</td><td>不具合やセキュリティの修正が入る。データはそのまま使える</td></tr>
+<tr><td><b>大きな更新</b><br>18 → 19など</td><td>計画を立てて</td><td>データのしまい方が変わる。バックアップから、新しい版へ戻す</td></tr></table>
+<p>更新の前には、かならずバックアップをとります。うまくいかなくても、元に戻れるからです。</p>
+<h3>ログは、データベースの日記</h3>
+<p>題材では、次の3種類を残しています。たまりすぎてディスクをうめないよう、10MBのファイル5つ分で、古いものから消える設定です。</p>
+<div class="c3"><div class="box"><h4>だれが来た？</h4>接続と切断。いつ、どのロールで入ったか</div><div class="box"><h4>何を変えた？</h4>表を作る、変える、消すといった命令</div><div class="box"><h4>何が遅い？</h4>1秒を超えた処理と、かかった時間</div></div>
+<h3>トラブルのときの、最初の3分</h3>
+<div class="fig"><svg viewBox="0 0 680 114"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#24344d" stroke="none"/></marker></defs><g stroke="#24344d" stroke-width="3"><rect x="4" y="8" width="150" height="98" rx="10" fill="#fff"/><rect x="178" y="8" width="150" height="98" rx="10" fill="#fff"/><rect x="352" y="8" width="150" height="98" rx="10" fill="#fff"/><rect x="526" y="8" width="150" height="98" rx="10" fill="#fff"/><path marker-end="url(#a)" d="M156 57h18"/><path marker-end="url(#a)" d="M330 57h18"/><path marker-end="url(#a)" d="M504 57h18"/></g><g text-anchor="middle"><g style="font-size:17px"><text x="79" y="38">深呼吸</text><text x="253" y="38">書きとめる</text><text x="427" y="38">相談する</text><text x="601" y="38">手順書を開く</text></g><g style="font-size:13px"><text x="79" y="66">消す、作り直すは</text><text x="79" y="86">まだしない</text><text x="253" y="66">時刻、エラーの文、</text><text x="253" y="86">直前にしたこと</text><text x="427" y="66">「今こうなって</text><text x="427" y="86">います」で十分</text><text x="601" y="66">書いてある順に、</text><text x="601" y="86">1つずつ</text></g></g></svg></div>
+<zou>いちばんこわいのは、あわてて打った次のコマンド。<code>docker compose down -v</code>の<code>-v</code>は、書庫ごと消す合図だからね。</zou>
+<matome><li>「見て、どうするか」が決まっているものだけを見る</li><li>バックアップの停止は、だれも教えてくれない。自分で見に行く</li><li>困ったときは、消す前に、書きとめて相談する</li></matome>
+</page>
+
+<page class="p3" foot="13章 本当に大丈夫？">
+<opener no="13" title="本当に大丈夫？" sub="試験と手順書。「動くはず」を「動いた」に変える">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g stroke="#24344d" stroke-width="4"><rect x="250" y="20" width="156" height="176" rx="8" fill="#c9a27a"/><rect x="264" y="40" width="128" height="144" fill="#fff"/><rect x="298" y="10" width="60" height="24" rx="6" fill="#8fa3bd"/></g><g stroke="#1f9488" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M276 66l7 7 12-14M276 98l7 7 12-14M276 130l7 7 12-14"/></g><rect x="276" y="152" width="18" height="18" fill="none" stroke="#e2533f" stroke-width="4"/><g stroke="#b9c4d1" stroke-width="5" stroke-linecap="round"><path d="M308 68h70M308 100h58M308 132h70M308 162h48"/></g>
+<g stroke="#24344d" stroke-width="4"><path d="M470 84q0-22 22-22h12" fill="none"/><rect x="450" y="86" width="50" height="108" rx="16" fill="#e2533f"/><path d="M500 60l26-12" stroke-width="7"/><rect x="460" y="118" width="30" height="34" fill="#fff"/></g>
+<svg x="102" y="70" width="122" height="128" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-look"/></svg><svg x="564" y="82" width="86" height="113" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-smile"/></svg></svg></opener>
+<p>題材のデータベースには、44個の試験があります。そのうち半分近くは、<span class="hl">わざと失敗させて、正しく断られるか</span>を見るものです。</p>
+<table><tr><th style="width:50%">わざとやってみること</th><th>期待する結果</th></tr>
+<tr><td>露光時間がマイナスの行を、1行だけ混ぜる</td><td>1件も登録されない</td></tr>
+<tr><td>検索係で、データを登録しようとする</td><td>権限エラー</td></tr>
+<tr><td>まちがったパスワードで接続する</td><td>断られる</td></tr>
+<tr><td>データベースを、いきなり止める</td><td>自動で起き上がり、データも残っている</td></tr>
+<tr><td>止まっている間に、バックアップをとる</td><td>エラーになり、こわれたファイルを残さない</td></tr>
+<tr><td>すでにある名前のデータベースに、戻そうとする</td><td>断られ、今あるデータは変わらない</td></tr></table>
+<pos>「エラーが出たら成功」って、なんだか不思議です。</pos>
+<zou>防災設備の点検と同じだよ。火が出ていないときに、わざと煙を近づけて、ちゃんと鳴るかを見る。鳴らなかったら、点検は不合格。</zou>
+<p>エラーが出ただけでは合格にしません。<b>期待した理由で断られたか</b>、<b>データが1件も変わっていないか</b>まで見ます。別の理由でたまたま失敗しただけ、ということもあるからです。</p>
+</page>
+<page class="p3">
+<div class="real"><h4>ほんとうにあった話: 止めていないのに、合格した試験</h4><p>「急に止めても、自動で起き上がる」試験は、最初から合格していました。ところが見直すと、止める相手をさがすしかけが、ときどき<b>自分自身を止めて</b>いました。データベースは止まっていないのに、「データは無事だ、合格！」となっていたのです。</p><p>今は「本当に止まったか」「新しく起き上がったか」も見ています。さらに、わざと止めないようにすると不合格になることも確かめました。<b>試験も、失敗できることを試します。</b></p></div>
+<h3>手順書は、未来のだれかへの手紙</h3>
+<p>作った人がいつも席にいるとは限りません。夜中に、別の人が、あわてながら読む。それが手順書の読まれ方です。</p>
+<div class="c2"><div class="box"><h4>よい手順書</h4><ul><li>上から順に打てば終わる</li><li>どうなれば成功かが書いてある</li><li>戻せない操作の<b>前に</b>警告がある</li><li>よくあるエラーと直し方がある</li></ul></div><div class="box"><h4>困る手順書</h4><ul><li>「適切に設定する」と書いてある</li><li>書いた人のパソコンでしか動かない</li><li>一度も通しで試していない</li></ul></div></div>
+<div class="real"><h4>ほんとうにあった話: 新しい道具でしか動かない1行</h4><p>題材の手順書は、書いた環境では最後まで通りました。でも、前の世代のDocker Composeで試すと、途中の1行が「そんな指定は知りません」と断られました。しかも、データベースを止めた直後の行です。どちらでも動く書き方に直し、3つの版で通しました。<b>「自分のところでは動いた」から、もう一歩先へ。</b></p></div>
+<h3>ほかの人に見てもらう</h3>
+<p>ここで紹介した2つの問題は、どちらも<span class="hl">作った人とは別の目</span>が見つけました。作った本人は、正しく動くと思って見てしまうからです。レビューを頼むときは「よさそうですか？」ではなく「手順どおりに動かしてみてください」と頼むと、見つかるものが変わります。</p>
+<matome><li>わざと失敗させ、正しい理由で断られることを確かめる</li><li>試験そのものが、ちゃんと不合格を出せるかも試す</li><li>手順書は通しで動かす。できれば別の人、別の環境で</li></matome>
+</page>
+
+<page class="p4" foot="14章 さわってみよう">
+<opener no="14" title="さわってみよう" sub="起動から後片付けまで、1日図書館員">
+<svg viewBox="0 0 680 215"><path d="M0 196h680" stroke="#24344d" stroke-width="4"/><g stroke="#24344d" stroke-width="5"><rect x="232" y="24" width="220" height="142" rx="10" fill="#24344d"/><path d="M200 172h284l18 22H182z" fill="#8fa3bd"/></g><g style="font-size:15px"><text x="250" y="58" style="fill:#7fe0a8">$ docker compose up</text><text x="250" y="84" style="fill:#fff">起動中...</text><text x="250" y="110" style="fill:#ffd873">healthy</text><text x="250" y="136" style="fill:#7fe0a8">$ _</text></g><svg x="66" y="82" width="86" height="113" viewBox="0 0 160 210"><use href="#pos"/><use href="#pos-wow"/></svg><svg x="534" y="78" width="112" height="118" viewBox="0 0 200 210"><use href="#zou"/><use href="#zou-smile"/></svg></svg></opener>
+<p>DockerとDocker Composeが入ったパソコンがあれば、ここまでの話を自分の手で試せます。リポジトリの<code>postgres/</code>フォルダーで、上から順に打ってください。</p>
+<div class="box w"><h4>始める前に</h4><p>これは練習用の手順です。接続情報のファイル<code>.env</code>を上書きし、サンプルのデータも登録するので、<b>すでに使っているデータベースがある場所では実行しないでください。</b></p></div>
+<h3>1. 開館する</h3>
+<pre class="cmd"><i># 接続情報のひな形を写し、持ち主だけが読めるようにする（9章）</i>
+cp .env.example .env
+chmod 600 .env
+<i># 建てて、準備ができるまで待つ</i>
+docker compose up -d --build --wait</pre>
+<h3>2. 画像の情報を届ける</h3>
+<pre class="cmd"><i># 登録係（fits_loader）で、画像、特徴量、ラベルの順に取り込む</i>
+docker compose exec -T db psql -X -U fits_loader -d fitsdb \
+  -v csv=/import/sample.csv -f /sql/import_fits.sql
+docker compose exec -T db psql -X -U fits_loader -d fitsdb \
+  -v csv=/import/sample_features.csv -f /sql/import_features.sql
+docker compose exec -T db psql -X -U fits_loader -d fitsdb \
+  -v csv=/import/sample_labels.csv -f /sql/import_labels.sql</pre>
+<p>最後の表が<code>inserted 3</code>（特徴量は<code>saved 3</code>）なら成功です。同じコマンドをもう一度打つと、画像とラベルは<code>skipped 3</code>に変わります。二度流してもこわれない作りです。</p>
+</page>
+<page class="tight p4">
+<h3>3. さがしてみる</h3>
+<pre class="cmd"><i># 検索係（fits_reader）で、good の付いた画像をさがす</i>
+docker compose exec -T db psql -X -U fits_reader -d fitsdb &lt;&lt;'SQL'
+SELECT im.relative_path, im.observed_at
+FROM fits_images im
+JOIN image_labels il USING (image_id)
+JOIN labels       l  USING (label_id)
+WHERE l.label_name = 'good';
+SQL</pre>
+<p><code>2026/12/01/img_0001.fits</code>が1行出ます。<code>JOIN</code>は、分けた表を番号でつなぎ直す命令です（3章）。</p>
+<h3>4. わざと失敗する</h3>
+<pre class="cmd"><i># 検索係で画像を消そうとしてみる</i>
+docker compose exec -T db psql -X -U fits_reader -d fitsdb \
+  -c 'DELETE FROM fits_images' || echo '断られました'</pre>
+<p><code>ERROR</code>と「断られました」が出れば、守りが効いています（8章）。</p>
+<h3>5. 写しをとって、別の部屋に戻す</h3>
+<pre class="cmd">ops/backup.sh
+<i># いちばん新しい写しを、fits_practice という別の名前で戻す</i>
+ops/restore.sh "$(ls -t backup/fitsdb_*.dump | head -1)" fits_practice
+<i># 件数を確かめる。3と出れば成功</i>
+docker compose exec -T db psql -X -U fits_reader -d fits_practice \
+  -c 'SELECT count(*) FROM fits_images'</pre>
+<h3>6. 閉館する</h3>
+<pre class="cmd"><i># コンテナを片付ける。データは残るので、up でまた開館できる</i>
+docker compose down</pre>
+<div class="box"><h4>練習を終えて、全部消すとき</h4><p><code>docker compose down -v</code>で、書庫（ボリューム）ごと消えます。元に戻せません。写しは<code>backup/</code>に残るので、いらなければ手で消します。</p></div>
+<zou>開館、登録、検索、守り、備え、閉館。これでひとめぐり。もう「テーブルを作って終わり」とは思わないよね？</zou>
+<pos>はい！ まず、バックアップが今日も動いたか見てきます！</pos>
+</page>
+
+<page class="p4" foot="付録 運用チェックリスト">
+<h3 id="check" style="font-size:20pt">運用チェックリスト</h3>
+<p>新しくデータベースを作るとき、引きつぐときに使えます。「まだ決めていない」も立派な答えです。決めていないことがわかれば、相談できます。</p>
+<div class="c2"><div><h4>設計</h4><ul class="check"><li>件数、使う人数、速さの目標がある</li><li>登場するものと関係を、文で説明できる</li><li>重複を防ぐ制約がある</li><li>それぞれの索引が、どの検索のためか言える</li><li>何が増えそうか、増えたら何をするか決めた</li><li>見送ったものと、その理由を書いた</li></ul>
+<h4>権限とセキュリティ</h4><ul class="check"><li>役割ごとにロールを分けた</li><li>ふだんの作業で管理者を使っていない</li><li>どこから接続できるかを、しぼった</li><li>パスワードがGitにもログにも入っていない</li><li>残るリスクを書いた</li></ul></div>
+<div><h4>バックアップ</h4><ul class="check"><li>失ってもよい量と、戻すまでの時間を決めた</li><li>自動で、毎日動いている</li><li>別の機器にも写しがある</li><li>写しも、読める人をしぼっている</li><li>実際に戻してみた。最後に試した日は？</li></ul>
+<h4>見守り</h4><ul class="check"><li>見る項目と、そのときの行動が決まっている</li><li>最後のバックアップの日時を見ている</li><li>ログがディスクをうめない</li><li>更新の手順がある</li></ul>
+<h4>試験と手順書</h4><ul class="check"><li>わざと失敗させる試験がある</li><li>急に止めて、戻ることを確かめた</li><li>手順書を、最初から通しで動かした</li><li>戻せない操作の前に警告がある</li><li>作った人以外が、見て、動かした</li></ul></div></div>
+<zou>全部に印が付かなくても大丈夫。印の付かないところを知っているチームが、強いチームだよ。</zou>
+</page>
+<page class="p4" foot="付録 用語集、次に読むもの">
+<h3 style="font-size:20pt">用語集</h3>
+<dl>
+<div><dt>SQL</dt><dd>データベースにお願いするための言葉</dd></div>
+<div><dt>テーブル、行、列</dt><dd>表と、その横1本、たて1本</dd></div>
+<div><dt>エンティティ</dt><dd>設計に登場する「もの」。画像、望遠鏡など（2章）</dd></div>
+<div><dt>マスタ</dt><dd>望遠鏡やラベルなど、くり返し使う名前の一覧（3章）</dd></div>
+<div><dt>正規化</dt><dd>1つの事実を1か所に書くよう、表を分けること（3章）</dd></div>
+<div><dt>主キー</dt><dd>1行を指さすための項目（4章）</dd></div>
+<div><dt>外部キー</dt><dd>ほかの表の行を指す項目。いない相手は指せない（4章）</dd></div>
+<div><dt>制約</dt><dd>表に書いたルール。合わない値を断る（4章）</dd></div>
+<div><dt>索引</dt><dd>早くさがすための一覧。インデックス（5章）</dd></div>
+<div><dt>実行計画</dt><dd>PostgreSQLが考えたさがし方。<code>EXPLAIN</code>で見る（5章）</dd></div>
+<div><dt>特徴量</dt><dd>画像の特徴を表す数値の組。近さで似た画像をさがせる</dd></div>
+<div><dt>トランザクション</dt><dd>全部やるか、全部やめるかのひとまとまり（1章）</dd></div>
+<div><dt>ロール、権限</dt><dd>役割と、その役割に許す操作（8章）</dd></div>
+<div><dt>RPO</dt><dd>失ってもよいデータの量。時間で表す（7章）</dd></div>
+<div><dt>RTO</dt><dd>元に戻すまでの目標時間（7章）</dd></div>
+<div><dt>可用性</dt><dd>使いたいときに使える度合い（11章）</dd></div>
+<div><dt>WAL</dt><dd>本体より先に書く日誌。急に落ちても続きから戻れる（11章）</dd></div>
+<div><dt>レプリケーション</dt><dd>同じデータを持つ2台目に写しつづけること（11章）</dd></div>
+<div><dt>コンテナ、ボリューム</dt><dd>Dockerの建物と書庫（1章）</dd></div>
+<div><dt>CSV</dt><dd>項目をカンマで区切った、表のテキストファイル</dd></div>
+</dl>
+<h3>次に読むもの</h3>
+<p>どれも、リポジトリの<code>postgres/docs/</code>にあります。</p>
+<table><tr><th style="width:36%">もっと知りたいこと</th><th>読むところ</th></tr>
+<tr><td>設計の過程（2章から4章）</td><td><code>01_database_design.md</code>の3章から5章</td></tr>
+<tr><td>索引と性能（5章、11章）</td><td><code>01_database_design.md</code>の5.8と6章</td></tr>
+<tr><td>権限とセキュリティ（8章、9章）</td><td><code>01_database_design.md</code>の8章と9章</td></tr>
+<tr><td>バックアップと復元（10章）</td><td><code>01_database_design.md</code>の10章、<code>02_setup_guide.md</code>の6章</td></tr>
+<tr><td>見守りと困ったとき（12章）</td><td><code>02_setup_guide.md</code>の8章と10章</td></tr>
+<tr><td>試験の中身（13章）</td><td><code>03_test_spec.md</code></td></tr></table>
+<p style="font-size:8.5pt;color:var(--sub);line-height:1.6;margin-top:4mm">本文の書体は Zen Maru Gothic と Nunito、コードの書体は M PLUS 1 Code と JetBrains Mono（いずれも SIL Open Font License 1.1）。イラストはこの冊子のための描き下ろしです。</p>
+</page>
